@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are We Simulated? · A test bench for our universe</title>
+<meta name="description" content="Build a small universe and test it from inside: four physics experiments look for the shortcuts a simulation would take. Then weigh the Drake Equation, the Fermi Paradox and Bostrom's argument.">
+<link rel="canonical" href="https://arewesimulated.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141517">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Are We Simulated?">
+<meta property="og:title" content="Are We Simulated? · A test bench for our universe">
+<meta property="og:description" content="Build a small universe and test it from inside: four physics experiments look for the shortcuts a simulation would take. Then weigh the Drake Equation, the Fermi Paradox and Bostrom's argument.">
+<meta property="og:url" content="https://arewesimulated.com/">
+<meta property="og:image" content="https://arewesimulated.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Are We Simulated? A simulated universe on a dark scope with four detectors.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arewesimulated.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Are We Simulated?","url":"https://arewesimulated.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"author":{"@type":"Person","name":"Joseph C McGinty Jr"},"publisher":{"@type":"Organization","name":"ResilientMindAI LLC"},"copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"ResilientMindAI LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Build a small universe and test it from inside: four physics experiments look for the shortcuts a simulation would take, then weigh the Drake Equation, the Fermi Paradox and Bostrom's simulation argument."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sober lab instrument with a dry sense of humor about its own limits.
+   IDEA: a physics test bench: a scope screen showing a universe, detector modules bolted beside it.
+   PICTURE: the live universe on a dark scope, with the observer's spotlight and clocks you can watch.
+   COLOUR and TYPE: aluminium and black, one orange pointer; Geist and Geist Mono.
+   LAYOUT: scope plus host panel, a row of four detectors, one long verdict scale, then the real record. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#5fc287)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.lede{color:var(--mut);max-width:68ch;margin:0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav b{font-weight:600;margin-right:10px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:0 12px;min-height:48px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--acc);outline:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(max-width:600px){.nav b{display:none}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<b><i></i>Are We Simulated?</b>
+<a href="#bench-sec">Bench</a><a href="#detectors">Detectors</a><a href="#verdict">Verdict</a><a href="#drake">Drake Equation</a><a href="#fermi">Fermi Paradox</a><a href="#bostrom">Bostrom</a><a href="#record">Our universe</a><a href="/guide/">Guide &amp; FAQ</a>
+</div></nav>
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Are we in a simulation? Build a universe and test it from inside.</h1>
+<p class="lede">The little universe below runs four experiments that physicists have proposed for our own. Choose how the host built it, or play a mystery round and guess. Then bring in the Drake Equation, the Fermi Paradox and Bostrom's argument to set your odds.</p>
+</div></header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.scope{position:relative;min-height:420px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden;touch-action:none}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
+.tag b{color:#ff8a4d;font-weight:500}
+.host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
+.modes button{border:0;background:transparent}.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.ctl label span{color:var(--mut);font-weight:400;font-family:"Geist Mono",monospace;font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.ctl select{width:100%}.chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:13.5px;color:var(--mut);margin:0}
+.hidden-cfg{display:none;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:10px}
+.mystery .hidden-cfg{display:block}.mystery .cfg{display:none}
+@media(max-width:860px){.bench{grid-template-columns:1fr}.scope{min-height:340px}}
+</style>
+<section class="band" id="bench-sec" style="padding-top:8px"><div class="wrap bench" id="bench">
+<div class="scope" id="scope"><button id="pauseBtn" class="pause" type="button" aria-pressed="false">Pause</button><canvas id="cv" aria-label="Simulated universe with particles, clocks and an observer spotlight"></canvas>
+<div class="tag" id="tag">Drag to move the <b>observer</b>. Rings are clocks.</div></div>
+<div class="host">
+<div class="modes" role="group" aria-label="Mode"><button id="mHost" aria-pressed="true">You are the host</button><button id="mMyst" aria-pressed="false">Mystery universe</button></div>
+<div class="cfg">
+<div class="ctl"><label for="lat">Space lattice <span id="latV">off</span></label><input id="lat" type="range" min="0" max="10" value="0"></div>
+<div class="ctl" style="margin-top:10px"><label for="prec">Arithmetic</label><select id="prec"><option value="64">Exact (64-bit)</option><option value="32">32-bit floats</option><option value="10">Cheap 11-bit floats</option></select></div>
+<label class="chk" style="margin-top:6px"><input id="lazy" type="checkbox"> Lazy rendering (skip what nobody observes)</label>
+<div class="ctl"><label for="bud">Collision budget per tick <span id="budV">unlimited</span></label><input id="bud" type="range" min="0" max="5" value="0"></div>
+<div class="presets" style="margin-top:12px"><button id="pReal">Base reality</button><button id="pPerf">Perfect emulation</button></div>
+<p class="note" style="margin-top:8px">Those two buttons load identical settings. That is the whole problem.</p>
+</div>
+<div class="hidden-cfg"><p style="margin:0 0 6px;font-weight:600">The host's settings are hidden.</p><p class="note" style="margin-bottom:14px">Watch the detectors, then make your call.</p>
+<div class="presets"><button id="gSim">It's simulated</button><button id="gReal">It's real</button></div>
+<p id="reveal" class="note" style="margin-top:12px" aria-live="polite"></p>
+<button id="again" style="margin-top:6px;width:100%">New mystery universe</button></div>
+</div>
+</div></section>
+
+<style>
+.dets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.scope{position:relative}.pause{position:absolute;top:10px;right:10px;z-index:2;min-height:36px;font-size:13px;padding:0 12px;background:color-mix(in srgb,#000 55%,transparent);color:#fff;border-color:#444}
+.q3{grid-template-columns:1fr 1fr 1fr}.q3 button{font-size:13.5px;padding:0 6px}.dq{margin:0 0 14px}.dq p{margin:0 0 6px;font-size:15px}
+.det .how{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.det{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.det h3{margin:0;font-size:16px;font-weight:600}.det p{margin:0;font-size:13.5px;color:var(--mut)}
+.read{font:500 26px/1.1 "Geist Mono",monospace;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);width:0;transition:width .4s}
+.st{font-size:13.5px;font-weight:600}.st.hit{color:var(--acc)}.st.no{color:var(--mut)}
+.det.hit{border-color:var(--acc)}.det.hit .meter i{background:var(--acc)}
+@media(max-width:1000px){.dets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dets{grid-template-columns:1fr}}
+</style>
+<section class="band" id="detectors" style="padding-top:0"><div class="wrap">
+<h2>Four detectors, all run by the universe's own scientists</h2>
+<div class="dets" id="dets"></div>
+</div></section>
+
+<style>
+.verdict{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.scale{position:relative;height:74px;margin:44px 0 6px}
+.rail{position:absolute;left:0;right:0;top:34px;height:2px;background:var(--ink)}
+.tick{position:absolute;top:26px;width:1px;height:18px;background:var(--ink)}
+.tick span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:12.5px "Geist Mono",monospace;color:var(--mut);white-space:nowrap}
+.ptr{position:absolute;top:0;width:0;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.ptr::before{content:"";position:absolute;left:-9px;top:14px;border:9px solid transparent;border-top:14px solid var(--acc)}
+.ptr b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font:600 15px "Geist Mono",monospace;color:var(--acc);white-space:nowrap}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:28px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+#vtext{font-size:17px;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){.vrow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="verdict" style="padding-top:0"><div class="wrap verdict">
+<div class="vrow">
+<div class="ctl"><label for="prior">Your prior that a universe like this is simulated <span id="priorV">33%</span></label><input id="prior" type="range" min="1" max="99" value="33"><p class="note">Set it where you honestly stand, or <a href="#bostrom" style="color:var(--acc)">derive it from Bostrom's argument</a>.</p>
+<div class="ctl" style="margin-top:12px"><label for="wHit">Model assumption: one detector hit multiplies the odds by <span id="wHitV">25</span>×</label><input id="wHit" type="range" min="2" max="100" value="25"></div>
+<div class="ctl"><label for="wSil">Model assumption: one silent detector multiplies them by <span id="wSilV">0.95</span>×</label><input id="wSil" type="range" min="80" max="100" value="95"></div>
+<p class="note">These two weights are illustrative, not measured. Set your own.</p>
+<label class="chk"><input id="silence" type="checkbox"> Count the Great Silence as weak evidence (×1.5 when Drake predicts neighbors)</label></div>
+<p id="vtext"></p><p id="vlive" class="sr" aria-live="polite"></p>
+</div>
+<div class="scale" id="scale"><div class="rail"></div><div class="ptr" id="ptr"><b id="ptrV">33%</b></div></div>
+<div class="ends"><span>Base reality</span><span>Simulated</span></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+.eq{font:500 clamp(17px,2.2vw,22px)/1.3 "Geist Mono",monospace;margin:0 0 14px;overflow-wrap:anywhere}
+.eq em{font-style:normal;color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:10px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.sl label .vv{font:13px "Geist Mono",monospace;color:var(--mut);white-space:nowrap}
+.sl small{color:var(--mut);font-size:13px}
+.sl input{width:100%;accent-color:var(--acc);height:28px}
+.big{font:600 clamp(40px,6vw,64px)/1 "Geist Mono",monospace;color:var(--acc);margin:6px 0 4px;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.expl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.expl div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--pan)}
+.expl h3{margin:0 0 4px;font-size:15.5px}.expl p{margin:0;font-size:14px;color:var(--mut)}
+.expl .sim{border-color:var(--acc)}.expl .sim h3{color:var(--acc)}
+.galaxy{position:relative;min-height:260px;border-radius:12px;background:#0b0c0e;overflow:hidden}
+.galaxy canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="drake" style="padding-top:0"><div class="wrap">
+<h2>The Drake Equation: how many neighbors should we have?</h2>
+<p class="lede" style="margin-bottom:16px">Frank Drake wrote this in 1961 to organize the question, not answer it. The first three terms are now measured fairly well. The last four are guesses, so try the presets and watch how far the answer swings.</p>
+<div class="two">
+<div class="card">
+<p class="eq">N = R<sub>*</sub> · f<sub>p</sub> · n<sub>e</sub> · f<sub>l</sub> · f<sub>i</sub> · f<sub>c</sub> · <em>L</em></p>
+<div class="modes" role="group" aria-label="Drake Equation view" style="margin-bottom:14px"><button id="dkSimple" aria-pressed="true">Simple</button><button id="dkDetail" aria-pressed="false">Detailed</button></div>
+<div id="dkSimpleBox">
+<p class="note" style="margin:0 0 12px">Three plain questions. Your answers set the seven terms for you; switch to Detailed to see or fine-tune them.</p>
+<div class="dq"><p>How often does life start on a planet where it could?</p><div class="modes q3" role="group" aria-label="Life"><button data-q="life" data-a="r">Rarely</button><button data-q="life" data-a="s" aria-pressed="true">Sometimes</button><button data-q="life" data-a="a">Almost always</button></div></div>
+<div class="dq"><p>How often does that life become intelligent and start signalling?</p><div class="modes q3" role="group" aria-label="Intelligence"><button data-q="mind" data-a="r">Rarely</button><button data-q="mind" data-a="s" aria-pressed="true">Sometimes</button><button data-q="mind" data-a="a">Often</button></div></div>
+<div class="dq"><p>How long does a civilization keep signalling?</p><div class="modes q3" role="group" aria-label="Lifetime"><button data-q="life2" data-a="r">A blip (500 years)</button><button data-q="life2" data-a="s" aria-pressed="true">Long (10,000 years)</button><button data-q="life2" data-a="a">Ages (10 million)</button></div></div>
+</div>
+<div id="dkDetailBox" hidden>
+<div class="btns"><button data-pre="gb">Green Bank 1961 (approx.)</button><button data-pre="mid">Middle of the road</button><button data-pre="rare">Rare Earth</button></div>
+<div id="drakeS"></div>
+</div>
+</div>
+<div class="card">
+<p class="note" style="margin:0">Communicating civilizations in the Milky Way right now</p>
+<div class="big" id="drakeN">0</div>
+<p id="drakeTxt" style="margin:0 0 12px"></p>
+<div class="galaxy"><canvas id="gal" aria-label="Milky Way with predicted civilizations as dots"></canvas></div>
+<p class="note" style="margin-top:8px">Each orange dot is one predicted civilization, up to 400 drawn. Preset values are illustrative, not survey results.</p>
+</div></div>
+</div></section>
+
+<section class="band" id="fermi" style="padding-top:0"><div class="wrap">
+<h2>The Fermi Paradox: so where is everybody?</h2>
+<div class="card">
+<p style="margin:0 0 10px;max-width:72ch">Enrico Fermi's 1950 lunch question still stands. The galaxy is about 13 billion years old. A civilization spreading at just 1% of light speed could cross its 100,000 light-year disk in about 10 million years, under 0.1% of that age. Yet we see no probes, no signals and no engineered stars.</p>
+<p id="fermiTxt" style="margin:0;font-weight:600"></p>
+</div>
+<div class="expl">
+<div><h3>Rare Earth</h3><p>Complex life needs so many lucky conditions that it almost never arises. In Drake terms, f<sub>l</sub> or f<sub>i</sub> is tiny.</p></div>
+<div><h3>The Great Filter</h3><p><a href="https://mason.gmu.edu/~rhanson/greatfilter.html" target="_blank" rel="noopener" style="color:var(--acc)">Robin Hanson (1996)</a>: some step is nearly impossible. If it lies behind us, we're rare. If it lies ahead, it's bad news.</p></div>
+<div><h3>Short lifetimes</h3><p>Civilizations exist but don't last. A small <em>L</em> keeps N near zero even when life is common.</p></div>
+<div><h3>Zoo hypothesis</h3><p><a href="https://doi.org/10.1016/0019-1035(73)90111-5" target="_blank" rel="noopener" style="color:var(--acc)">John Ball (1973)</a>: they know we're here and leave us alone deliberately, like a nature preserve.</p></div>
+<div><h3>Aestivation</h3><p><a href="https://arxiv.org/abs/1705.03394" target="_blank" rel="noopener" style="color:var(--acc)">Sandberg, Armstrong and Ćirković (2017)</a>: advanced minds wait for the universe to cool, when computing is cheaper.</p></div>
+<div><h3>Dark Forest</h3><p>From Liu Cixin's fiction: everyone stays silent because being noticed is dangerous.</p></div>
+<div class="sim"><h3>Planetarium hypothesis</h3><p><a href="https://bis-space.com/shop/product/the-planetarium-hypothesis-a-resolution-of-the-fermi-paradox/" target="_blank" rel="noopener" style="color:var(--acc)">Stephen Baxter (2001)</a>: the empty sky is a rendered backdrop. This is the simulation answer to Fermi, and the checkbox in the verdict lets you count it.</p></div>
+<div><h3>We're early, or we're not looking right</h3><p>Maybe we're among the first, or our search covers a tiny slice of frequencies, times and methods.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="bostrom" style="padding-top:0"><div class="wrap">
+<h2>Bostrom's simulation argument</h2>
+<div class="two">
+<div class="card">
+<p style="margin:0 0 12px;max-width:66ch"><a href="https://www.simulation-argument.com/simulation.pdf" target="_blank" rel="noopener" style="color:var(--acc)">Nick Bostrom (2003)</a> argues that at least one of three things is true: almost no civilizations reach a posthuman stage, almost none of those want to run ancestor simulations, or we are almost certainly simulated. His formula gives the fraction of human-like minds that live in simulations.</p>
+<p class="eq">f<sub>sim</sub> = <em>f<sub>p</sub> · f<sub>I</sub> · N<sub>I</sub></em> / (f<sub>p</sub> · f<sub>I</sub> · N<sub>I</sub> + 1)</p>
+<div id="bosS"></div>
+</div>
+<div class="card">
+<p class="note" style="margin:0">Fraction of minds like ours that are simulated</p>
+<div class="big" id="bosV">0%</div>
+<p id="bosTxt" style="margin:0 0 14px"></p>
+<button id="usePrior" style="width:100%">Use this as my prior in the verdict</button>
+</div></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--mut);font-weight:500}
+td:first-child{font-weight:600;width:24%}
+.real{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style>
+<section class="band" id="record" style="padding-top:0"><div class="wrap">
+<h2>The same tests, run on our universe</h2>
+<div class="real"><table class="stack"><thead><tr><th>Test</th><th>What a cheap simulation would leak</th><th>What was found</th></tr></thead><tbody>
+<tr><td>Lattice anisotropy</td><td><a href="https://arxiv.org/abs/1210.1847" target="_blank" rel="noopener" style="color:var(--acc)">Beane, Davoudi and Savage (2012)</a>: space computed on a cubic grid would make the highest-energy cosmic rays prefer the grid's axes.</td><td>No axis-aligned pattern has been reported. That only proves any grid would have to be extremely fine.</td></tr>
+<tr><td>Smooth spacetime</td><td>A pixelated spacetime could make high and low energy light travel at slightly different speeds over cosmic distances.</td><td>Fermi telescope photons from gamma-ray burst <a href="https://doi.org/10.1038/nature08574" target="_blank" rel="noopener" style="color:var(--acc)">GRB 090510</a> arrived together after billions of years. No graininess at that scale.</td></tr>
+<tr><td>Holographic jitter</td><td>If space carries limited information, positions might jitter by a tiny, measurable noise.</td><td>Fermilab's <a href="https://arxiv.org/abs/1703.08503" target="_blank" rel="noopener" style="color:var(--acc)">Holometer (2015–2017)</a> looked for that noise and reported a null result.</td></tr>
+<tr><td>Lazy rendering</td><td><a href="https://arxiv.org/abs/1703.00058" target="_blank" rel="noopener" style="color:var(--acc)">Campbell, Owhadi and colleagues (2017)</a> proposed observer tests based on the double-slit experiment.</td><td>Quantum mechanics behaves as standard theory predicts. The tests could not separate "render on observation" from ordinary quantum physics.</td></tr>
+<tr><td>Arithmetic precision</td><td>A finite number format would show a rounding floor in very precise measurements.</td><td>Top measurements reach about 12 significant digits with no rounding floor seen.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Summary of published work as of mid-2026, not an exhaustive list.</p></div>
+</div></section>
+
+<style>.close p{max-width:70ch;margin:0 0 12px}</style>
+<section class="band close" style="padding-top:0"><div class="wrap">
+<h2>What the bench actually proves</h2>
+<p>A detector here can only ever find a host's shortcut. It finds lattices, rounding, skipped work and dropped collisions, because each of those breaks a law of physics in a way the inhabitants can measure. Run "Perfect emulation" and every detector goes quiet. Run "Base reality" and you get the same silence, because the code is identical.</p>
+<p>So the honest answer comes in two parts. A <b>positive</b> result would be strong evidence of a simulation. A <b>null</b> result is almost no evidence either way, which is why the verdict pointer barely moves when the detectors are silent. Every real test so far has come back null.</p>
+</div></section>
+
+<footer class="bmc"><div class="wrap">
+<a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+<span>If the bench made you think, a coffee keeps it running.</span>
+<span>&copy; ResilientMindAI LLC 2026 | Joseph C McGinty Jr &middot; <a href="/guide/" style="color:var(--mut)">guide &amp; FAQ</a> &middot; <a href="/disclaimer/" style="color:var(--mut)">disclaimer &amp; privacy</a> &middot; a thought experiment, not a physics result</span>
+</div></footer>
+<style>.bmc{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center}.bmc .wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bmc a{color:var(--mut)}.bmc a.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.bmc a.coffee:hover{filter:brightness(1.08)}.bmc a.coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.bmc span{color:var(--mut);font-size:14px}</style>
+
+<script>
+{
+const $=id=>document.getElementById(id), cv=$('cv'), ctx=cv.getContext('2d'), scope=$('scope');
+const cfg={lat:0,prec:64,lazy:false,bud:0}; let mystery=false, hidden=null, guessed=false;
+const BUD=[Infinity,24,10,5,2,1];
+let W=600,H=400,DPR=1;
+const N=260, R=3, SP=70;
+const px=new Float32Array(N),py=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),fl=new Float32Array(N);
+function seed(){for(let i=0;i<N;i++){px[i]=Math.random()*W;py[i]=Math.random()*H;const a=Math.random()*Math.PI*2;vx[i]=Math.cos(a)*SP;vy[i]=Math.sin(a)*SP;fl[i]=0}}
+let clocks=[];
+function mkClocks(){clocks=[[.12,.2],[.5,.15],[.86,.25],[.18,.8],[.55,.82],[.85,.75]].map(([fx,fy],k)=>{const w=2+k*.25;return{fx,fy,w,x:1,v:0,E0:.5*w*w,owed:0}})}
+const obs={x:.5,y:.5,r:.2,auto:true,t:0,hold:0};
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);const b=scope.getBoundingClientRect();const ow=W,oh=H;W=Math.max(200,b.width);H=Math.max(200,b.height);cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);for(let i=0;i<N;i++){px[i]*=W/ow;py[i]*=H/oh}}
+const ro=new ResizeObserver(resize);ro.observe(scope);
+
+function snap(i){const q=cfg.lat/10;if(q>0&&Math.random()<q){const a=Math.round(Math.atan2(vy[i],vx[i])/(Math.PI/4))*(Math.PI/4);vx[i]=Math.cos(a)*SP;vy[i]=Math.sin(a)*SP}}
+let att=0,ghost=0;
+function step(dt){
+ for(let i=0;i<N;i++){px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;
+  if(px[i]<R){px[i]=R;vx[i]=Math.abs(vx[i]);snap(i)}else if(px[i]>W-R){px[i]=W-R;vx[i]=-Math.abs(vx[i]);snap(i)}
+  if(py[i]<R){py[i]=R;vy[i]=Math.abs(vy[i]);snap(i)}else if(py[i]>H-R){py[i]=H-R;vy[i]=-Math.abs(vy[i]);snap(i)}
+  if(fl[i]>0)fl[i]-=dt}
+ const C=R*2.4,g=new Map();
+ for(let i=0;i<N;i++){const k=((px[i]/C)|0)*4096+((py[i]/C)|0);let a=g.get(k);if(!a)g.set(k,a=[]);a.push(i)}
+ let used=0;const cap=BUD[cfg.bud];
+ for(let i=0;i<N;i++){const cx=(px[i]/C)|0,cy=(py[i]/C)|0;
+  for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const a=g.get((cx+ox)*4096+cy+oy);if(!a)continue;
+   for(const j of a){if(j<=i)continue;const dx=px[j]-px[i],dy=py[j]-py[i],d2=dx*dx+dy*dy;if(d2>4*R*R||d2===0)continue;
+    const rv=(vx[j]-vx[i])*dx+(vy[j]-vy[i])*dy;if(rv>=0)continue;att++;
+    if(used<cap){used++;const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,p=(vx[i]-vx[j])*nx+(vy[i]-vy[j])*ny;vx[i]-=p*nx;vy[i]-=p*ny;vx[j]+=p*nx;vy[j]+=p*ny;
+     for(const k of[i,j]){const s=Math.hypot(vx[k],vy[k])||1;vx[k]*=SP/s;vy[k]*=SP/s;snap(k)}}
+    else{ghost++;fl[i]=fl[j]=.35}}}}
+ att*=.997;ghost*=.997;
+ // observer
+ if(obs.hold>0)obs.hold-=dt;else{obs.t+=dt*.25;obs.x=.5+.33*Math.cos(obs.t);obs.y=.5+.3*Math.sin(obs.t*1.3)}
+ const ox=obs.x*W,oy=obs.y*H,orr=obs.r*Math.min(W,H)*1.4;
+ for(const c of clocks){const cx=c.fx*W,cy=c.fy*H;c.seen=Math.hypot(cx-ox,cy-oy)<orr;
+  if(cfg.lazy&&!c.seen){c.owed+=dt;continue}
+  if(c.owed>0){const h=c.owed,x0=c.x;c.x+=c.v*h;c.v-=c.w*c.w*x0*h;c.owed=0}
+  const a=-c.w*c.w*c.x;c.x+=c.v*dt+.5*a*dt*dt;const a2=-c.w*c.w*c.x;c.v+=.5*(a+a2)*dt}
+}
+// arithmetic
+function rnd(v){if(cfg.prec===64)return v;if(cfg.prec===32)return Math.fround(v);if(v===0)return 0;const m=2**(Math.floor(Math.log2(Math.abs(v)))-10);return Math.round(v/m)*m}
+let precErr=0,precBase=1e4;
+let precSum=.1;function precTest(){precBase=10**(3+Math.random()*2);let x=rnd(precBase);for(let k=0;k<1000;k++)x=rnd(x+rnd(1e-4));precSum=x-precBase;precErr=Math.abs(precSum-.1)/.1}
+
+const D=[
+ {id:'lat',name:'Cosmic-ray directions',what:'Do moving particles prefer the axes of a hidden grid?',unit:'×',thr:1.6,max:5.6},
+ {id:'prec',name:'Rounding floor',what:'Add 0.0001 a thousand times to a big number. Is anything lost?',unit:'%',thr:1,max:100},
+ {id:'lazy',name:'Unwatched clocks',what:'Do clocks nobody watched keep perfect time once you look again?',unit:'%',thr:5,max:100},
+ {id:'bud',name:'Dense-matter collisions',what:'In crowded regions, do particles pass through each other?',unit:'%',thr:2,max:60}];
+$('dets').innerHTML=D.map(d=>`<div class="det" id="d-${d.id}"><h3>${d.name}</h3><p>${d.what}</p><div class="read" id="r-${d.id}">0</div><div class="meter"><i id="m-${d.id}"></i></div><div class="st no" id="s-${d.id}">Nothing found</div><p class="how" id="h-${d.id}"></p></div>`).join('');
+const fmtN=x=>Math.abs(x)>=1e4?x.toExponential(1):Math.abs(x)>=10?x.toFixed(0):x.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+const HOW={
+ lat:v=>`${v.toFixed(2)}× as many particles fly along the axes of a hidden grid as chance predicts. 1.00× means no grid; above ${D[0].thr}× counts as a signature.`,
+ prec:v=>v<1?`The sum came out right: 0.1, off by only ${v.toFixed(2)}%. Above ${D[1].thr}% counts as a signature.`
+   :`The sum should be 0.1 but came out ${fmtN(precSum)}. That is ${v>=1e4?Math.round(v).toLocaleString():v.toFixed(v<10?1:0)}% wrong`+(precSum>0.1?`, ${fmtN(precSum/0.1)}× too big: rounding pushed every tiny step up.`:`: rounding swallowed ${precSum<=0?'every':'part of each'} tiny step.`)+` Errors can pass 100% because this measures how wrong, not how much.`,
+ lazy:v=>v<0.05?`Clocks you look at again still keep perfect time (energy drift ${v.toFixed(2)}%). Above ${D[2].thr}% counts as a signature.`
+   :`A clock nobody watched came back with its energy off by ${v>=999?'more than 999':v.toFixed(v<10?1:0)}%`+(v>100?', so its energy more than doubled while unobserved':'')+`. Real physics keeps it at 0%. Above ${D[2].thr}% counts as a signature.`,
+ bud:v=>`${v.toFixed(v<10?1:0)}% of collisions in crowded regions passed straight through. Real particles never do (0%). Above ${D[3].thr}% counts as a signature.`};
+let clockMax=0,clockT=0,burstT=0;
+function measure(){
+ let ax=0;for(let i=0;i<N;i++){const a=Math.atan2(vy[i],vx[i])/(Math.PI/4);if(Math.abs(a-Math.round(a))*45<4)ax++}
+ const latV=(ax/N)/(8*8/360);
+ let cm=0;for(const c of clocks)if(c.seen){const E=.5*(c.v*c.v+c.w*c.w*c.x*c.x);cm=Math.max(cm,Math.abs(E/c.E0-1)*100)}clockMax=Math.max(clockMax*.985,cm);
+ const vals={lat:latV,prec:precErr*100,lazy:Math.min(clockMax,999),bud:att>1?ghost/att*100:0};
+ let hits=0;
+ for(const d of D){const v=vals[d.id],hit=v>d.thr;if(hit)hits++;d.hit=hit;
+  $('r-'+d.id).textContent=(d.id==='lat'?v.toFixed(2):v>=1e4?'>9,999':v<10?v.toFixed(1):Math.round(v).toLocaleString())+' '+(d.id==='prec'&&v>=1?'% off':d.id==='lazy'&&v>=999?'%+':d.unit);
+  $('h-'+d.id).textContent=HOW[d.id](v);
+  $('m-'+d.id).style.width=Math.min(100,v/d.max*100)+'%';
+  const s=$('s-'+d.id);s.textContent=hit?'Signature found':'Nothing found';s.className='st '+(hit?'hit':'no');$('d-'+d.id).classList.toggle('hit',hit)}
+ verdict(hits);announce(hits)}
+let lastHits=-1;function announce(h){if(h===lastHits)return;lastHits=h;$('vlive').textContent=$('vtext').textContent}
+function verdict(hits){
+ const p=+$('prior').value/100;let lr=1;for(const d of D)lr*=d.hit?+$('wHit').value:+$('wSil').value/100;const sil=$('silence')&&$('silence').checked&&drakeN>=10;if(sil)lr*=1.5;
+ const post=p*lr/(p*lr+1-p);const pc0=Math.round(post*1000)/10,pc=(pc0>=99.9?'>99.9':pc0<0.1?'<0.1':pc0)+'%';
+ $('ptr').style.left=(post*100)+'%';$('ptrV').textContent=pc;
+ $('vtext').textContent=hits?`${hits} of 4 detectors caught a shortcut. Odds of a simulation move from ${Math.round(p*100)}% to ${pc}. A real leak is strong evidence.`
+  :`All four detectors are silent. Odds move from ${Math.round(p*100)}% to only ${pc}, since a perfect simulation and base reality look exactly alike.`+(sil?' The Great Silence adds a small push toward simulated.':'')}
+$('scale').insertAdjacentHTML('beforeend',[0,25,50,75,100].map(v=>`<div class="tick" style="left:${v}%"><span>${v}%</span></div>`).join(''));
+$('wHit').oninput=()=>{$('wHitV').textContent=$('wHit').value;measure()};$('wSil').oninput=()=>{$('wSilV').textContent=(+$('wSil').value/100).toFixed(2);measure()};
+$('prior').oninput=()=>{$('priorV').textContent=$('prior').value+'%';measure()};
+
+function draw(){
+ ctx.fillStyle='#0b0c0e';ctx.fillRect(0,0,W,H);
+ if(!mystery&&cfg.lat>0){const s=Math.max(8,60-cfg.lat*5);ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=s){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}for(let y=0;y<H;y+=s){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}ctx.stroke()}
+ const ox=obs.x*W,oy=obs.y*H,orr=obs.r*Math.min(W,H)*1.4;
+ const gr=ctx.createRadialGradient(ox,oy,orr*.2,ox,oy,orr);gr.addColorStop(0,'rgba(255,240,220,.10)');gr.addColorStop(1,'rgba(255,240,220,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(ox,oy,orr,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,240,220,.35)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(ox,oy,orr,0,7);ctx.stroke();ctx.setLineDash([]);
+ for(let i=0;i<N;i++){ctx.fillStyle=fl[i]>0?'#ff4f00':'#c9ccd1';ctx.fillRect(px[i]-1.5,py[i]-1.5,3,3)}
+ for(const c of clocks){const cx=c.fx*W,cy=c.fy*H,E=.5*(c.v*c.v+c.w*c.w*c.x*c.x),bad=Math.abs(E/c.E0-1)>.05;
+  ctx.strokeStyle=c.seen?(bad?'#ff4f00':'#e9eaec'):'#4a4e54';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,14,0,7);ctx.stroke();
+  const th=Math.atan2(-c.v/c.w,c.x),rr=Math.min(13,11*Math.sqrt(E/c.E0));ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(cx+Math.cos(th)*rr,cy+Math.sin(th)*rr,3,0,7);ctx.fill();
+  if(c.seen){const dr=Math.abs(E/c.E0-1)*100,t=dr<.1?'on time':'drift '+(dr>=999?'>999':dr<10?dr.toFixed(1):Math.round(dr))+'%';   // what the observer reads off this clock
+   ctx.font='600 11px "Geist Mono",ui-monospace,monospace';const tw=ctx.measureText(t).width,lx=Math.min(W-tw-10,cx+20),ly=cy+4;
+   ctx.fillStyle='rgba(11,12,14,.85)';ctx.fillRect(lx-4,ly-11,tw+8,15);ctx.fillStyle=bad?'#ff4f00':'#e9eaec';ctx.fillText(t,lx,ly)}}
+ // the observer's own readout: what is inside its view right now
+ let inView=0;for(let i=0;i<N;i++)if((px[i]-ox)**2+(py[i]-oy)**2<orr*orr)inView++;
+ const seenC=clocks.filter(c=>c.seen),drifting=seenC.filter(c=>Math.abs(.5*(c.v*c.v+c.w*c.w*c.x*c.x)/c.E0-1)>.05).length;
+ const ot=`observer · ${inView} particles · ${seenC.length} clock${seenC.length===1?'':'s'}`+(seenC.length?(drifting?` · ${drifting} drifting`:' · all on time'):'');
+ ctx.font='600 11px "Geist Mono",ui-monospace,monospace';const ow=ctx.measureText(ot).width;let tx=Math.max(8,Math.min(W-ow-8,ox-ow/2)),ty=oy-orr-8;if(ty<16)ty=oy+orr+16;if(ty>H-8)ty=H-8;
+ ctx.fillStyle='rgba(11,12,14,.85)';ctx.fillRect(tx-5,ty-12,ow+10,17);ctx.fillStyle=drifting?'#ff4f00':'rgba(255,240,220,.85)';ctx.fillText(ot,tx,ty)
+}
+let last=performance.now(),fr=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const sub=2;for(let k=0;k<sub;k++)step(dt/sub);
+ clockT+=dt;if(clockT>20){clockT=0;mkClocks()}
+ burstT+=dt;if(burstT>7){burstT=0;const cx=W*(.25+Math.random()*.5),cy=H*(.25+Math.random()*.5);for(let k=0;k<70;k++){const i=(Math.random()*N)|0,a=Math.random()*7;px[i]=cx+Math.cos(a)*Math.random()*18;py[i]=cy+Math.sin(a)*Math.random()*18;vx[i]=-Math.cos(a)*SP;vy[i]=-Math.sin(a)*SP}}
+ if(++fr%15===0)measure();draw();if(running&&onScreen)requestAnimationFrame(loop);else rafOn=false}
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,onScreen=true,rafOn=false;
+function kick(){if(running&&onScreen&&!rafOn){rafOn=true;last=performance.now();requestAnimationFrame(loop)}}
+function setRun(v){running=v;const b=$('pauseBtn');b.textContent=v?'Pause':'Play';b.setAttribute('aria-pressed',v?'false':'true');kick();if(!v){measure();draw()}}
+$('pauseBtn').onclick=()=>setRun(!running);
+new IntersectionObserver(e=>{onScreen=e[0].isIntersecting;kick()}).observe($('scope'));
+
+// observer drag
+function setObs(e){const b=cv.getBoundingClientRect();obs.x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));obs.y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));obs.hold=6}
+let drag=false;cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);setObs(e)});cv.addEventListener('pointermove',e=>{if(drag)setObs(e)});cv.addEventListener('pointerup',()=>drag=false);
+
+// controls
+const BL=['unlimited','24','10','5','2','1'];
+function syncUI(){$('lat').value=cfg.lat;$('latV').textContent=cfg.lat?'spacing '+cfg.lat:'off';$('prec').value=cfg.prec;$('lazy').checked=cfg.lazy;$('bud').value=cfg.bud;$('budV').textContent=BL[cfg.bud]}
+$('lat').oninput=e=>{cfg.lat=+e.target.value;syncUI()};$('prec').onchange=e=>{cfg.prec=+e.target.value;precTest()};
+$('lazy').onchange=e=>{cfg.lazy=e.target.checked;mkClocks()};$('bud').oninput=e=>{cfg.bud=+e.target.value;syncUI()};
+function clean(){Object.assign(cfg,{lat:0,prec:64,lazy:false,bud:0});att=ghost=0;clockMax=0;mkClocks();precTest();syncUI()}
+$('pReal').onclick=clean;$('pPerf').onclick=clean;
+function setMode(m){mystery=m;$('bench').classList.toggle('mystery',m);$('mHost').setAttribute('aria-pressed',!m);$('mMyst').setAttribute('aria-pressed',m);if(m)newMystery();else{hidden=null;clean()}}
+function newMystery(){const r=Math.random();let h;
+ if(r<.2)h={kind:'Base reality',lat:0,prec:64,lazy:false,bud:0};
+ else if(r<.4)h={kind:'Perfect emulation',lat:0,prec:64,lazy:false,bud:0};
+ else{h={kind:'Simulated, with shortcuts',lat:0,prec:64,lazy:false,bud:0};const picks=['lat','prec','lazy','bud'].filter(()=>Math.random()<.45);if(!picks.length)picks.push(['lat','prec','lazy','bud'][(Math.random()*4)|0]);
+  for(const p of picks){if(p==='lat')h.lat=3+((Math.random()*7)|0);if(p==='prec')h.prec=Math.random()<.5?32:10;if(p==='lazy')h.lazy=true;if(p==='bud')h.bud=2+((Math.random()*4)|0)}}
+ hidden=h;Object.assign(cfg,{lat:h.lat,prec:h.prec,lazy:h.lazy,bud:h.bud});att=ghost=0;clockMax=0;mkClocks();precTest();guessed=false;$('reveal').textContent=''}
+function guess(sim){if(!hidden||guessed)return;guessed=true;const truth=hidden.kind!=='Base reality';const leaks=[hidden.lat&&'lattice spacing '+hidden.lat,hidden.prec<64&&hidden.prec+'-bit arithmetic',hidden.lazy&&'lazy rendering',hidden.bud&&'collision budget '+BL[hidden.bud]].filter(Boolean);
+ $('reveal').textContent=`It was: ${hidden.kind}${leaks.length?' ('+leaks.join(', ')+')':''}. `+(sim===truth?'You were right.':'You were wrong.')+(hidden.kind!=='Simulated, with shortcuts'?' No detector could have told you.':'')}
+$('mHost').onclick=()=>setMode(false);$('mMyst').onclick=()=>setMode(true);$('gSim').onclick=()=>guess(true);$('gReal').onclick=()=>guess(false);$('again').onclick=newMystery;
+
+resize();seed();mkClocks();precTest();syncUI();
+
+// ---- Drake
+const DR=[
+ {k:'R',n:'R<sub>*</sub> star formation rate',u:' per year',min:.5,max:10,log:0,v:1.5,f:x=>x.toFixed(1)},
+ {k:'fp',n:'f<sub>p</sub> stars with planets',u:'',min:0,max:1,log:0,v:1,f:x=>x.toFixed(2)},
+ {k:'ne',n:'n<sub>e</sub> habitable planets per system',u:'',min:-2,max:.7,log:1,v:.2,f:x=>x<.1?x.toFixed(3):x.toFixed(2)},
+ {k:'fl',n:'f<sub>l</sub> where life starts',u:'',min:-9,max:0,log:1,v:.1,f:sci},
+ {k:'fi',n:'f<sub>i</sub> where intelligence evolves',u:'',min:-9,max:0,log:1,v:.01,f:sci},
+ {k:'fc',n:'f<sub>c</sub> that become detectable',u:'',min:-4,max:0,log:1,v:.1,f:sci},
+ {k:'L',n:'L years a civilization stays detectable',u:' yr',min:1,max:9,log:1,v:1e4,f:x=>x>=1e6?sci(x):Math.round(x).toLocaleString()}];
+const DP={gb:{R:1,fp:.35,ne:3,fl:1,fi:1,fc:.15,L:1e4},mid:{R:1.5,fp:1,ne:.2,fl:.1,fi:.01,fc:.1,L:1e4},rare:{R:1.5,fp:1,ne:.05,fl:1e-4,fi:1e-6,fc:.01,L:500}};
+function sci(x){if(x>=.01&&x<1e4)return +x.toPrecision(2)+'';const e=Math.floor(Math.log10(x));return (x/10**e).toFixed(1)+'e'+e}
+function slider(d,id){const pos=d.log?(Math.log10(d.v)-d.min)/(d.max-d.min)*1000:(d.v-d.min)/(d.max-d.min)*1000;
+ return `<div class="sl"><label for="${id}-${d.k}"><span class="nm">${d.n}</span><span class="vv" id="${id}-${d.k}-v"></span></label><input type="range" id="${id}-${d.k}" min="0" max="1000" value="${Math.round(pos)}"></div>`}
+function val(d,el){const t=+el.value/1000;return d.log?10**(d.min+t*(d.max-d.min)):d.min+t*(d.max-d.min)}
+$('drakeS').innerHTML=DR.map(d=>slider(d,'dk')).join('');
+let drakeN=0;
+function drake(){let n=1;for(const d of DR){const x=val(d,$('dk-'+d.k));d.v=x;$('dk-'+d.k+'-v').textContent=d.f(x)+d.u;n*=x}
+ drakeN=n;$('drakeN').textContent=n<1?(n<.001?sci(n):n.toFixed(3)):n<1e5?Math.round(n).toLocaleString():sci(n);
+ $('drakeTxt').textContent=n<1?'Fewer than one: we may be alone in the galaxy right now.':n<10?'A handful at most, likely too far apart to notice each other.':`About ${Math.round(n).toLocaleString()} at once. If that's right, the silence needs explaining.`;
+ $('fermiTxt').textContent=n>=10?`Your Drake settings predict about ${Math.round(n).toLocaleString()} civilizations, yet we observe zero. That gap is the paradox.`:'Your Drake settings already predict an empty galaxy, so for you the paradox mostly dissolves. Try "Green Bank 1961" to feel it.';
+ galaxy();measure()}
+DR.forEach(d=>$('dk-'+d.k).addEventListener('input',drake));
+function setDrake(p){for(const d of DR){if(p[d.k]==null)continue;const el=$('dk-'+d.k),x=p[d.k];el.value=Math.round((d.log?(Math.log10(x)-d.min):(x-d.min))/(d.max-d.min)*1000)}drake()}
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>setDrake(DP[b.dataset.pre]));
+// Simple mode: three plain answers set the seven terms (R* and fp stay at today's measured values)
+const SQ={life:{r:{fl:1e-6},s:{fl:.1},a:{fl:1}},mind:{r:{fi:1e-6,fc:.01},s:{fi:.01,fc:.1},a:{fi:.5,fc:.2}},life2:{r:{L:500},s:{L:1e4},a:{L:1e7}}},SA={life:'s',mind:'s',life2:'s'};
+function simpleDrake(){setDrake(Object.assign({R:1.5,fp:1,ne:.2},SQ.life[SA.life],SQ.mind[SA.mind],SQ.life2[SA.life2]))}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{SA[b.dataset.q]=b.dataset.a;document.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));simpleDrake()});
+function drakeView(simple){$('dkSimpleBox').hidden=!simple;$('dkDetailBox').hidden=simple;$('dkSimple').setAttribute('aria-pressed',simple?'true':'false');$('dkDetail').setAttribute('aria-pressed',simple?'false':'true');if(simple)simpleDrake()}
+$('dkSimple').onclick=()=>drakeView(true);$('dkDetail').onclick=()=>drakeView(false);
+const gal=$('gal'),gx=gal.getContext('2d');let stars=null;
+function galaxy(){const b=gal.parentElement.getBoundingClientRect(),w=b.width,h=b.height,r=Math.min(2,devicePixelRatio||1);gal.width=w*r;gal.height=h*r;gx.setTransform(r,0,0,r,0,0);
+ gx.fillStyle='#0b0c0e';gx.fillRect(0,0,w,h);if(!stars){stars=[];let s=7;const rand=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<1600;i++){const arm=i%2,t=rand()*4.2,sp=(rand()-.5)*.5;stars.push([t,arm,sp,rand()])}}
+ const cx=w/2,cy=h/2,R=Math.min(w,h*1.6)*.42;
+ for(const[t,arm,sp,q]of stars){const a=t+arm*Math.PI+sp,rr=R*(t/4.2)*(.9+q*.2);gx.fillStyle=`rgba(220,225,235,${.25+q*.5})`;gx.fillRect(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.55,1.3,1.3)}
+ const g=gx.createRadialGradient(cx,cy,0,cx,cy,R*.3);g.addColorStop(0,'rgba(255,230,200,.5)');g.addColorStop(1,'rgba(255,230,200,0)');gx.fillStyle=g;gx.beginPath();gx.ellipse(cx,cy,R*.3,R*.18,0,0,7);gx.fill();
+ const k=Math.min(400,Math.round(drakeN));gx.fillStyle='#ff4f00';
+ for(let i=0;i<k;i++){const st=stars[(i*97)%stars.length],a=st[0]+st[1]*Math.PI+st[2],rr=R*(st[0]/4.2);gx.beginPath();gx.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.55,2.4,0,7);gx.fill()}
+ gx.fillStyle='#ffffff';gx.beginPath();gx.arc(cx+R*.55,cy+R*.14,3,0,7);gx.fill();gx.font='12px Geist, sans-serif';gx.fillText('us',cx+R*.55+7,cy+R*.14+4)}
+const gro=new ResizeObserver(galaxy);gro.observe(gal.parentElement);
+// ---- Bostrom
+const BS=[{k:'fp',n:'f<sub>p</sub> civilizations reaching posthuman',u:'',min:-4,max:0,log:1,v:.01,f:sci},
+ {k:'fi',n:'f<sub>I</sub> of those running ancestor sims',u:'',min:-6,max:0,log:1,v:.01,f:sci},
+ {k:'ni',n:'N<sub>I</sub> sims each one runs',u:'',min:0,max:9,log:1,v:1e5,f:x=>x>=1e4?sci(x):Math.round(x)+''}];
+$('bosS').innerHTML=BS.map(d=>slider(d,'bs')).join('');let bos=0;
+function bostrom(){let x=1;for(const d of BS){const v=val(d,$('bs-'+d.k));$('bs-'+d.k+'-v').textContent=d.f(v);x*=v}bos=x/(x+1);
+ const pc=bos*100;$('bosV').textContent=(pc>=99.9?'>99.9':pc<.1?'<0.1':pc.toFixed(1))+'%';
+ $('bosTxt').textContent=bos>.5?'On these numbers, most minds like ours are simulated. To escape that, one of the first two fractions has to be close to zero.':'On these numbers, most minds like ours are real. That holds only while f_p or f_I stays small.'}
+BS.forEach(d=>$('bs-'+d.k).addEventListener('input',bostrom));
+$('usePrior').onclick=()=>{const v=Math.min(99,Math.max(1,Math.round(bos*100)));$('prior').value=v;$('priorV').textContent=v+'%';measure();location.hash='verdict'};
+$('silence').onchange=measure;
+drake();bostrom();
+
+measure();draw();setRun(running);setInterval(precTest,1500);
+}
+</script>
+</body>
+</html>

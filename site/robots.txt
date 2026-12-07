@@ -1,0 +1,6 @@
+# robots.txt for https://arewesimulated.com/
+# Everything on this site is public and meant to be found.
+User-agent: *
+Allow: /
+
+Sitemap: https://arewesimulated.com/sitemap.xml
