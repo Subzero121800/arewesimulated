@@ -120,4 +120,4 @@ If the bench made you think, a coffee keeps it running: [buymeacoffee.com/jcinc]
 
 ## License
 
-[MIT](LICENSE) © 2026 ResilientMindAI LLC | Joseph C McGinty Jr
+[MIT](LICENSE) © 2026 ResilientMind AI LLC | Joseph C McGinty Jr
