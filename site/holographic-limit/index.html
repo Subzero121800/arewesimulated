@@ -62,6 +62,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mrow b{font:500 13.5px "Geist Mono",monospace;text-align:right;white-space:nowrap}
 .grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
 .grow .scope{min-height:320px}
+.slide{cursor:ew-resize;touch-action:pan-y}
 @media(max-width:760px){.grow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mrow{grid-template-columns:96px minmax(0,1fr) 92px;font-size:13px}}
 </style>
@@ -150,7 +151,7 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 <h2>The strange part: the cap grows with the surface, not the space inside</h2>
 <p>A warehouse twice as wide, deep and tall holds eight times the boxes. Information doesn't work that way. Double the radius of a region and its largest possible content only quadruples, because the limit counts the area of the boundary. Scale a region up and see the two pull apart.</p>
 <div class="grow">
- <div class="scope"><canvas id="cv2" role="img" aria-label="A grid whose edge cells are lit and inner cells are dim"></canvas><div class="tag">Flat picture, one dimension down: <b>edge cells</b> set the limit</div></div>
+ <div class="scope"><canvas id="cv2" class="slide" role="img" aria-label="A grid whose edge cells are lit and inner cells are dim. Drag sideways to resize it."></canvas><div class="tag">Flat picture, one dimension down: <b>edge cells</b> set the limit. Drag sideways to resize</div></div>
  <div class="host">
   <div class="ctl"><label for="k">Make the region this many times wider <span id="kV"></span></label><input id="k" type="range" min="1" max="40" step="1" value="6"></div>
   <div class="row">Space inside grows by<b id="kVol"></b></div>
@@ -253,6 +254,7 @@ function grow(){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const e=i==0||j==0||i==n-1||j==n-1;c2.fillStyle=e?"#ff4f00":"#2a2d31";c2.fillRect(ox+i*s+0.75,oy+j*s+0.75,Math.max(1,s-1.5),Math.max(1,s-1.5))}
 }
 cv2.addEventListener("fit",grow);$("k").addEventListener("input",grow);grow();
+let dg=null,acc=0;cv2.addEventListener("pointerdown",e=>{cv2.setPointerCapture(e.pointerId);dg=e.clientX;acc=+$("k").value});cv2.addEventListener("pointermove",e=>{if(dg==null)return;acc=Math.min(40,Math.max(1,acc+(e.clientX-dg)/cv2.clientWidth*50));dg=e.clientX;$("k").value=Math.round(acc);grow()});["pointerup","pointercancel"].forEach(t=>cv2.addEventListener(t,()=>dg=null));
 
 const rows=PRE.map(p=>{const cap=Math.min(bek(p[1],p[2]),hol(p[1]));return [p[0],p[3]==null?cap:p[3],cap]});
 rows.push(["universe's horizon",2.6e122/LN2,hol(1.485e26)]);

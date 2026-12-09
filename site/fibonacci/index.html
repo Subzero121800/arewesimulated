@@ -91,7 +91,8 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 <style>
 .bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .scope{position:relative;min-height:460px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden}
-.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+.scope canvas.grab{cursor:grabbing}.scope canvas:focus-visible{outline:2px solid var(--acc)}
 .tag{position:absolute;left:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
 .tag b{color:#ff8a4d;font-weight:500}
 .host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -106,7 +107,7 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 </style>
 <section class="band" id="grow" style="padding-top:8px"><div class="wrap">
 <div class="bench">
- <div class="scope"><canvas id="cv" role="img" aria-label="A seed head drawn from the center outward"></canvas><div class="tag" id="tag"></div></div>
+ <div class="scope"><canvas id="cv" tabindex="0" role="img" aria-label="A seed head drawn from the center outward. Drag or use the left and right arrow keys to spin it; tap a seed to light the two spirals that cross at it."></canvas><div class="tag" id="tag"></div></div>
  <div class="host">
   <div class="ctl"><label for="ang">Turn between seeds <span id="angV"></span></label><input id="ang" type="range" min="130" max="145" step="0.001" value="137.508"></div>
   <div class="presets">
@@ -118,7 +119,8 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
    <div class="chips" id="chips"></div></div>
   <div class="row">Packing efficiency<b id="pack"></b></div>
   <p class="note" id="msg"></p>
-  <button id="replay">Grow it again</button>
+  <div class="presets"><button id="replay">Grow it again</button><button id="reset">Reset the view</button></div>
+  <p class="note">Spin the head with your mouse or finger; it keeps turning when you let go. Tap any seed to light the two spirals that cross at it.</p>
  </div>
 </div>
 </div></section>
@@ -203,9 +205,10 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 {
 const $=id=>document.getElementById(id),PHI=(1+Math.sqrt(5))/2,GA=360/PHI/PHI;
 const cv=$("cv"),ctx=cv.getContext("2d");
-let shown=0,fam=0,anim=0,need=true;
+let shown=0,fam=0,need=true,rot=0,vel=0,drag=null,hov=-1,sel=-1,idle=true,G={};
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);need=true}
+const FIB=[5,8,13,21,34,55,89],pair=()=>{if(fam)return [fam,FIB[FIB.indexOf(fam)+1]];const N=+$("num").value;return N>1200?[34,55]:N>350?[21,34]:[13,21]};
 function frac(a){const x=a/360;let best=null;for(let q=1;q<=13;q++){const p=Math.round(x*q);if(p>0&&Math.abs(x-p/q)<0.0015){best=p+"/"+q;break}}return best}
 function packing(a,N){
  const pts=[];for(let n=0;n<N;n++){const t=n*a*Math.PI/180,r=Math.sqrt(n);pts.push([r*Math.cos(t),r*Math.sin(t)])}
@@ -218,29 +221,50 @@ function update(){
  const p=packing(a,N);$("pack").textContent=p.toFixed(0)+"%";
  const f=frac(a),near=Math.abs(a-GA)<0.01;
  $("msg").textContent=near?"Golden angle: no seed ever lines up behind another, so the head stays evenly packed from center to edge.":f?"This is "+f+" of a turn, a simple fraction. Seeds stack into "+f.split("/")[1]+" straight spokes with wasted gaps between.":"Close to a simple fraction, so spokes appear as the head grows. Small errors matter.";
- $("tag").innerHTML=fam?"Coloring the <b>"+fam+"</b> spiral arms: seeds whose number differs by "+fam+" sit on the same arm":"Seed n sits at angle n &times; <b>"+a.toFixed(3)+"&deg;</b>, distance &radic;n";
+ const pick=sel>=0?sel:hov,P=pair();
+ $("tag").innerHTML=pick>=0?"Seed <b>"+pick+"</b> sits on arm "+(pick%P[0]+1)+" of "+P[0]+" (orange) and arm "+(pick%P[1]+1)+" of <b style='color:#6ea8ff'>"+P[1]+"</b> (blue)":fam?"Coloring the <b>"+fam+"</b> spiral arms: seeds whose number differs by "+fam+" sit on the same arm":"Seed n sits at angle n &times; <b>"+a.toFixed(3)+"&deg;</b>, distance &radic;n. Drag to spin, tap a seed";
  need=true;
 }
 function draw(){
  const W=cv.clientWidth,H=cv.clientHeight,a=+$("ang").value*Math.PI/180,N=+$("num").value;
  if(shown<N){shown=Math.min(N,shown+(reduce?N:Math.max(6,N/90)));need=true}else if(shown>N){shown=N;need=true}
+ if(!drag){if(vel){rot+=vel;vel*=0.95;if(Math.abs(vel)<2e-4)vel=0;need=true}else if(idle&&!reduce&&shown>=N){rot+=0.0012;need=true}}
  if(need){
   need=false;ctx.clearRect(0,0,W,H);
-  const cx=W/2,cy=H/2-6,R=Math.min(W,H)*0.44,k=R/Math.sqrt(N),dot=Math.max(1.6,k*0.46);
+  const cx=W/2,cy=H/2-6,R=Math.min(W,H)*0.44,k=R/Math.sqrt(N),dot=Math.max(1.6,k*0.46),pick=sel>=0?sel:hov,P=pair();
+  G={cx,cy,k,dot,a};
   const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.15);g.addColorStop(0,"#2a1d10");g.addColorStop(1,"#0b0c0e");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.15,0,7);ctx.fill();
+  let px=0,py=0;
   for(let n=0;n<shown;n++){
-   const t=n*a,r=k*Math.sqrt(n),x=cx+r*Math.cos(t),y=cy+r*Math.sin(t);
-   let col;if(fam){col=(n%fam)%2?"#ff7a2e":"#5a3b1f"}else{const s=n/N;col=`hsl(${28+s*14} ${70-s*20}% ${62-s*28}%)`}
-   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,dot,0,7);ctx.fill();
+   const t=n*a+rot,r=k*Math.sqrt(n),x=cx+r*Math.cos(t),y=cy+r*Math.sin(t);
+   let col,sz=dot;
+   if(pick>=0){const d=n-pick,o=d%P[0]==0,u=d%P[1]==0;col=o?"#ff7a2e":u?"#6ea8ff":"#3a2a1c";if(o||u)sz=dot*1.25;if(n==pick){px=x;py=y}}
+   else if(fam){col=(n%fam)%2?"#ff7a2e":"#5a3b1f"}else{const s=n/N;col=`hsl(${28+s*14} ${70-s*20}% ${62-s*28}%)`}
+   if(shown<N&&n>shown-30)sz*=1+(n-(shown-30))/30*0.9;
+   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fill();
   }
+  if(pick>=0&&pick<shown){ctx.shadowColor="#fff";ctx.shadowBlur=14;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(px,py,dot*1.5,0,7);ctx.fill();ctx.shadowBlur=0;
+   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px,py,dot*1.5+6,0,7);ctx.stroke()}
  }
  requestAnimationFrame(draw);
 }
+const ang=e=>{const r=cv.getBoundingClientRect();return Math.atan2(e.clientY-r.top-G.cy,e.clientX-r.left-G.cx)};
+const seedAt=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,m=(G.dot+8)**2;for(let n=0;n<shown;n++){const t=n*G.a+rot,rr=G.k*Math.sqrt(n),dx=G.cx+rr*Math.cos(t)-x,dy=G.cy+rr*Math.sin(t)-y,d=dx*dx+dy*dy;if(d<m){m=d;b=n}}return b};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);drag={a:ang(e),moved:0,x:e.clientX,y:e.clientY};vel=0;idle=false;cv.classList.add("grab")});
+cv.addEventListener("pointermove",e=>{
+ if(drag){const na=ang(e);let d=na-drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;drag.a=na;drag.moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.moved>=6){rot+=d;vel=reduce?0:d*0.7+vel*0.3;need=true}}
+ else if(e.pointerType=="mouse"){const h=seedAt(e);if(h!=hov){hov=h;update()}}});
+cv.addEventListener("pointerup",e=>{if(!drag)return;const tap=drag.moved<6;drag=null;cv.classList.remove("grab");if(tap){vel=0;const h=seedAt(e);sel=h==sel?-1:h;update()}});
+cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("grab")});
+cv.addEventListener("pointerleave",()=>{if(hov>=0){hov=-1;update()}});
+cv.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();idle=false;vel=0;rot+=d*Math.PI/36;need=true});
 $("chips").innerHTML=[0,8,13,21,34,55].map(f=>`<button data-f="${f}" aria-pressed="${f==0}">${f?f+" arms":"Off"}</button>`).join("");
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fam=+b.dataset.f;for(const x of $("chips").children)x.setAttribute("aria-pressed",x==b);update()});
 document.querySelectorAll(".presets button").forEach(b=>b.onclick=()=>{$("ang").value=b.dataset.a;shown=0;update()});
 $("ang").addEventListener("input",update);$("num").addEventListener("input",update);
 $("replay").onclick=()=>{shown=0;need=true};
+$("reset").onclick=()=>{rot=0;vel=0;sel=-1;hov=-1;idle=true;update()};
 const ro=new ResizeObserver(size);ro.observe(cv);size();update();draw();
 
 function ratios(){
