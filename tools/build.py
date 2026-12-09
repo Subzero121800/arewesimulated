@@ -73,8 +73,8 @@ CSS = """.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(
 .hdr .sub{border-top:1px solid var(--line)}.hdr .sub .hdr-in{overflow-x:auto;scrollbar-width:none}
 .hdr .sub span{flex:none;margin-right:10px;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .hdr .sub a{flex:none;min-height:44px;padding:0 10px;font-size:13.5px}.hdr .sub a.on{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
-@media(hover:hover) and (min-width:901px){.hdr .grp:hover .pop{display:block}.hdr .grp:hover>.top{color:var(--ink)}}
-@media(max-width:900px){
+@media(hover:hover) and (min-width:981px){.hdr .grp:hover .pop{display:block}.hdr .grp:hover>.top{color:var(--ink)}}
+@media(max-width:980px){
 .hdr .burger{display:flex;gap:9px;min-height:52px;padding:0 4px 0 12px;background:none;border:0;border-radius:0;cursor:pointer;color:var(--ink);font-weight:500}
 .hdr .burger i{width:18px;height:12px;border-top:2px solid;border-bottom:2px solid;position:relative}.hdr .burger i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid}
 .hdr .site{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 110px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,16px) 22px;background:var(--pan);border-bottom:1px solid var(--line);box-shadow:0 22px 30px -22px #000}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glitch Reports · Are We Simulated?</title>
+<meta name="description" content="The Mandela effect, deja vu, impossible coincidences: are they glitches in a simulation? Take a one-minute false memory test, work out the real odds of a coincidence, and see each report scored against the research.">
+<link rel="canonical" href="https://arewesimulated.com/glitches/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141517">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Are We Simulated?">
+<meta property="og:title" content="Glitch Reports · Are We Simulated?"><meta property="og:description" content="The Mandela effect, deja vu, impossible coincidences: are they glitches in a simulation? Take a one-minute false memory test, work out the real odds of a coincidence, and see each report scored against the research.">
+<meta property="og:url" content="https://arewesimulated.com/glitches/"><meta property="og:image" content="https://arewesimulated.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arewesimulated.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#5fc287);--no:light-dark(#a3271b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--mut);max-width:68ch;margin:0}p{max-width:72ch}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+a.s{color:var(--acc)}
+button,select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.scope{position:relative;min-height:440px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:14px;right:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
+.tag b{color:#ff8a4d;font-weight:500}
+.host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px;font-weight:500}
+.ctl label span{color:var(--mut);font-weight:400;font-family:"Geist Mono",monospace;font-size:13px;white-space:nowrap}
+.ctl input[type=range]{margin-inline:0;width:100%;accent-color:var(--acc);height:28px}.ctl select{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:0 12px}
+.read{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row b{flex:none;font:500 14px "Geist Mono",monospace;white-space:nowrap}
+[hidden]{display:none!important}
+.win{font-weight:600;font-size:17px}.note{font-size:13px;color:var(--mut);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .k{font:500 13px "Geist Mono",monospace;color:var(--acc);margin-bottom:6px;display:block}
+.big{font:500 clamp(22px,3.4vw,32px) "Geist Mono",monospace;color:var(--ink)!important}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;font-size:14px;color:var(--mut)}.tbl .st{font-size:14px;color:var(--mut)}
+.v{font:500 13px "Geist Mono",monospace;white-space:nowrap}.v.y{color:var(--ok)}.v.n{color:var(--no)}.v.m{color:var(--acc)}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.scope{min-height:340px}}
+@media(max-width:600px){.tbl{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+.stage{position:absolute;inset:0 0 44px;display:grid;place-items:center;padding:24px;text-align:center;color:#ececed}
+.stage .word{font:600 clamp(34px,7vw,64px) Geist,system-ui,sans-serif;letter-spacing:-.01em}
+.stage .small{font:500 13px "Geist Mono",monospace;color:#9aa0a6;margin-top:10px}
+.stage p{max-width:38ch;margin:0 auto;color:#c9ccd1}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,420px)}
+.pick button{background:#1c1e21;color:#ececed;border-color:#3a3e43}.pick button[aria-pressed=true]{background:#ececed;color:#111214}
+.pick button.ok{border-color:#5fc287;box-shadow:inset 0 0 0 1px #5fc287}.pick button.bad{border-color:#ff4f00;box-shadow:inset 0 0 0 1px #ff4f00}
+.grow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.grow .scope{min-height:340px}
+@media(max-width:860px){.grow{grid-template-columns:minmax(0,1fr)}#memory .scope{min-height:500px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!--HDR-->
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr *{box-sizing:border-box}
+.hdr-row{padding:0 max(5vw,16px)}.hdr-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2px}
+.hdr a,.hdr button{display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--mut);font:inherit;font-size:14.5px}
+.hdr a:hover,.hdr button:hover{color:var(--ink)}.hdr a:focus-visible,.hdr button:focus-visible{color:var(--ink);outline:2px solid var(--acc);outline-offset:-3px}
+.hdr .brand{flex:none;gap:8px;min-height:52px;margin-right:auto;padding-right:14px;font-size:16px;font-weight:600;color:var(--ink)}
+.hdr .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.hdr .site{display:flex;align-items:center;gap:2px}.hdr .grp{position:relative}
+.hdr .top{gap:7px;min-height:52px;padding:0 11px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.hdr .top.cur{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}.hdr .grp.open>.top{color:var(--ink)}
+.hdr button.top::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);opacity:.7}
+.hdr .pop{display:none;position:absolute;top:100%;left:0;min-width:210px;padding:6px;background:var(--pan);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 16px 30px -18px #000}
+.hdr .grp.r .pop{left:auto;right:0}.hdr .grp.open .pop{display:block}
+.hdr .pop a{min-height:40px;padding:0 12px;border-radius:8px;color:var(--ink)}.hdr .pop a:hover{background:var(--bg)}
+.hdr .pop a[aria-current]{color:var(--acc);font-weight:500}
+.hdr .burger{display:none}
+.hdr .sub{border-top:1px solid var(--line)}.hdr .sub .hdr-in{overflow-x:auto;scrollbar-width:none}
+.hdr .sub span{flex:none;margin-right:10px;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr .sub a{flex:none;min-height:44px;padding:0 10px;font-size:13.5px}.hdr .sub a.on{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+@media(hover:hover) and (min-width:981px){.hdr .grp:hover .pop{display:block}.hdr .grp:hover>.top{color:var(--ink)}}
+@media(max-width:980px){
+.hdr .burger{display:flex;gap:9px;min-height:52px;padding:0 4px 0 12px;background:none;border:0;border-radius:0;cursor:pointer;color:var(--ink);font-weight:500}
+.hdr .burger i{width:18px;height:12px;border-top:2px solid;border-bottom:2px solid;position:relative}.hdr .burger i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid}
+.hdr .site{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 110px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,16px) 22px;background:var(--pan);border-bottom:1px solid var(--line);box-shadow:0 22px 30px -22px #000}
+.hdr.open .site{display:flex}
+.hdr .grp>.top{pointer-events:none;min-height:0;padding:16px 0 4px;border:0;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr button.top::after{display:none}
+.hdr .pop{display:block;position:static;min-width:0;padding:0;background:none;border:0;box-shadow:none}
+.hdr .pop a,.hdr a.top{min-height:44px;padding:0;border:0;font-size:16px;font-weight:400;color:var(--ink);white-space:normal}
+.hdr a.top{margin-top:10px;border-top:1px solid var(--line);border-radius:0}
+}
+@media(max-width:680px){.hdr .sub span{display:none}}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
+</style>
+<div class="hdr">
+<div class="hdr-row"><div class="hdr-in"><a class="brand" href="/" aria-label="Are We Simulated? home"><i></i><span>Are We Simulated?</span></a><button class="burger" aria-expanded="false" aria-controls="site-menu"><i></i>Menu</button><nav class="site" id="site-menu" aria-label="Site"><div class="grp"><button class="top" aria-expanded="false">The Bench</button><div class="pop"><a href="/">Test bench</a><a href="/#detectors">Detectors</a><a href="/#bench-sec">Mystery mode</a></div></div><div class="grp"><button class="top" aria-expanded="false">Physics</button><div class="pop"><a href="/gravity/">Gravity</a><a href="/light-speed/">Light speed</a><a href="/holographic-limit/">Holographic limit</a><a href="/compute-budget/">Compute budget</a><a href="/error-codes/">Error codes</a></div></div><div class="grp"><button class="top" aria-expanded="false">Life and math</button><div class="pop"><a href="/fibonacci/">Fibonacci</a></div></div><div class="grp"><button class="top" aria-expanded="false">Arguments</button><div class="pop"><a href="/#drake">Drake Equation</a><a href="/#fermi">Fermi Paradox</a><a href="/#bostrom">Bostrom's argument</a></div></div><div class="grp"><button class="top cur" aria-expanded="false">Myths</button><div class="pop"><a href="/glitches/" aria-current="page">Glitch reports</a></div></div><a class="top" href="/#verdict">Verdict</a><div class="grp r"><button class="top" aria-expanded="false">About</button><div class="pop"><a href="/guide/">Guide &amp; FAQ</a><a href="/disclaimer/">Disclaimer &amp; privacy</a></div></div></nav></div></div>
+<nav class="hdr-row sub" aria-label="On this page"><div class="hdr-in"><span>On this page</span><a href="#memory">Memory test</a><a href="#odds">Coincidence odds</a><a href="#reports">The reports</a><a href="#verdict">Verdict</a></div></nav>
+</div>
+<script>{const h=document.querySelector('.hdr'),G=[...h.querySelectorAll('.grp')],bg=h.querySelector('.burger');
+const shut=x=>G.forEach(g=>{if(g!==x){g.classList.remove('open');g.firstElementChild.setAttribute('aria-expanded','false')}});
+const all=()=>{shut();h.classList.remove('open');bg.setAttribute('aria-expanded','false')};
+G.forEach(g=>g.firstElementChild.addEventListener('click',()=>{shut(g);g.firstElementChild.setAttribute('aria-expanded',g.classList.toggle('open'))}));
+bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',h.classList.toggle('open')));
+addEventListener('click',e=>{if(!h.contains(e.target)||e.target.closest('.site a'))all()});
+addEventListener('keydown',e=>{if(e.key=='Escape'){all();if(h.contains(document.activeElement))document.activeElement.blur()}});}
+{const L=[...document.querySelectorAll('.hdr .sub a')],S=()=>L.map(a=>document.getElementById(a.hash.slice(1)));let cur=-1;
+const spy=()=>{let i=0;S().forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<150)i=k});if(i===cur)return;cur=i;L.forEach((a,k)=>a.classList.toggle('on',k===i));const a=L[i],b=a.parentNode;b.scrollLeft=a.offsetLeft-b.offsetLeft-(b.clientWidth-a.offsetWidth)/2};
+addEventListener('scroll',spy,{passive:true});spy()}</script>
+<!--/HDR-->
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Glitches in the simulation? Test your own memory first</h1>
+<p class="lede">Misremembered logos, moments that repeat, coincidences too neat to be chance. These are the reports people point to most. Before weighing them, try two short experiments on yourself.</p>
+</div></header>
+
+<section class="band" id="memory" style="padding-top:8px"><div class="wrap">
+<div class="bench">
+ <div class="scope"><div class="stage" id="stage" aria-live="polite"></div><div class="tag" id="tag"></div></div>
+ <div class="host">
+  <h3 style="margin:0">A one-minute memory test</h3>
+  <p class="note" style="font-size:14.5px">You'll see 15 words, one at a time. Just read them. Then you'll be asked which words were on the list. Nothing is recorded or sent anywhere.</p>
+  <button id="go">Start the test</button>
+  <div class="read" id="res" hidden>
+   <div class="row">Words you correctly recognized<b id="rHit"></b></div>
+   <div class="row">Words you wrongly "remembered"<b id="rFalse"></b></div>
+   <div class="win" id="win"></div>
+   <p class="note" id="why"></p>
+  </div>
+  <p class="note">This is the Deese-Roediger-McDermott test, one of the most repeated experiments in memory research. The word list is from the original paper: <a class="s" href="https://doi.org/10.1037/0278-7393.21.4.803" target="_blank" rel="noopener">Roediger and McDermott (1995)</a>.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="odds"><div class="wrap">
+<h2>"What are the odds?" Usually better than they feel</h2>
+<p>A one-in-a-million coincidence sounds like proof that something is off. But a rare thing gets a huge number of chances: every person, every day. Set how rare the event is and how many people-days it has to happen in. Each dot is a share of the population; a dot lights up on a day when it happens to someone in that share.</p>
+<div class="grow">
+ <div class="scope"><canvas id="cv" role="img" aria-label="A field of dots, each a share of the population, lighting up when the rare event happens there"></canvas><div class="tag" id="tag2"></div></div>
+ <div class="host">
+  <div class="ctl"><label for="rare">How rare, per person per day <span id="rareV"></span></label><input id="rare" type="range" min="2" max="9" step="0.1" value="6"></div>
+  <div class="ctl"><label for="pop">How many people <span id="popV"></span></label><input id="pop" type="range" min="0" max="9.9" step="0.1" value="6"></div>
+  <div class="ctl"><label for="days">Over how many days <span id="daysV"></span></label><input id="days" type="range" min="1" max="365" step="1" value="1"></div>
+  <div class="chips" id="pc"><button data-p="0" data-d="1">You, today</button><button data-p="0" data-d="365">You, this year</button><button data-p="6" data-d="1">A city, today</button><button data-p="9.9" data-d="1">The world, today</button></div>
+  <div class="read">
+   <div class="row">Times you should expect it to happen<b id="lam"></b></div>
+   <div class="row">Chance it happens at least once<b id="pAny"></b></div>
+   <div class="win" id="win2"></div>
+  </div>
+  <div class="ctl"><label for="room">Bonus: people in a room <span id="roomV"></span></label><input id="room" type="range" min="2" max="80" step="1" value="23"></div>
+  <div class="row">Chance two of them share a birthday<b id="bday"></b></div>
+  <p class="note">The sums assume each chance is independent. The point holds regardless: with enough opportunities, the outrageous becomes routine. <a class="s" href="https://doi.org/10.1080/01621459.1989.10478847" target="_blank" rel="noopener">Diaconis and Mosteller (1989)</a>.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="reports"><div class="wrap">
+<h2>The reports, scored against what is already known</h2>
+<p>These are the experiences most often offered as glitches in the simulation. Each one is real in the sense that people truly have it. The question for the bench is whether a simulation explains it better than what memory and perception research already shows.</p>
+<table class="tbl stack"><thead><tr><th>Report</th><th>What research shows</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+</div></section>
+
+<section class="band" id="verdict"><div class="wrap">
+<h2>Do glitch reports count as evidence?</h2>
+<p>They are the most human part of the whole question. A memory that feels certain and turns out wrong, a coincidence too neat to be chance, a moment that seems to repeat: these feel like the world slipping. Taking them seriously means checking them, not waving them off.</p><p>Checked, they point somewhere else. Brains rebuild memories each time they are recalled, fill gaps with what should have been there, and miss what they are not looking for. Those habits produce every report in the table in a perfectly solid world, and they would produce the same reports in a simulated one. An observation that both worlds predict equally cannot tell them apart.</p>
+<div class="cards">
+ <div class="card"><span class="k">Likelihood ratio for "simulated"</span><p class="big">&asymp; 1</p></div>
+ <div class="card"><span class="k">What would move it</span><p>A glitch caught by instruments instead of memory: independent recordings that disagree about the same event, with no fault in either device.</p></div>
+ <div class="card"><span class="k">The fair takeaway</span><p>The reports are real experiences with ordinary causes. They are good evidence about how minds work, and none at all about what minds are running on.</p></div>
+</div>
+<p style="margin-top:22px"><a class="s" href="/#verdict">See every test in the evidence ledger</a></p>
+</div></section>
+
+<!--FOOT-->
+<footer class="ft"><div class="ft-in">
+<a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+<span>If the bench made you think, a coffee keeps it running.</span>
+<span>&copy; ResilientMind AI LLC 2026 | Joseph C McGinty Jr &middot; <a href="/">test bench</a> &middot; <a href="/guide/">guide &amp; FAQ</a> &middot; <a href="/disclaimer/">disclaimer &amp; privacy</a> &middot; a thought experiment, not a physics result</span>
+</div></footer>
+<style>.ft{border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px;text-align:center}.ft-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ft span{color:var(--mut);font-size:14px}.ft a{color:var(--mut)}.ft a.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.ft a.coffee:hover{filter:brightness(1.08)}.ft a.coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
+<!--/FOOT-->
+<script>
+{
+const $=id=>document.getElementById(id);
+const sup=(x,d=1)=>{if(!isFinite(x)||x<=0)return "0";let e=Math.floor(Math.log10(x)),m=x/10**e;if(+m.toFixed(d)>=10){m=1;e++}return (e>=-2&&e<4?Number(x.toPrecision(d+1)).toLocaleString("en-US"):m.toFixed(d)+"&times;10<sup>"+e+"</sup>")};
+const pow=(x)=>"10<sup>"+Math.round(Math.log10(x))+"</sup>";
+const A=(u,t)=>`<a class="s" href="${u.startsWith("http")?u:u.startsWith("10.")?"https://doi.org/"+u:"https://arxiv.org/abs/"+u}" target="_blank" rel="noopener">${t}</a>`;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fit(cv){const c=cv.getContext("2d"),f=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0);cv.dispatchEvent(new Event("fit"))};new ResizeObserver(f).observe(cv);f();return c}
+const LIST=["bed","rest","awake","tired","dream","wake","snooze","blanket","doze","slumber","snore","nap","peace","yawn","drowsy"];
+// test items: [word, kind] kind s = shown, n = not shown, l = the missing word the list points to
+const TEST=[["dream","s"],["river","n"],["sleep","l"],["blanket","s"],["pencil","n"],["nap","s"],["candle","n"],["rest","s"]];
+const stage=$("stage");let timer=0;
+function intro(){stage.innerHTML='<div><div class="word" style="font-size:clamp(22px,4vw,34px)">Ready when you are</div><div class="small">15 words, about 20 seconds</div></div>';$("tag").textContent="Memory test: read the words as they appear"}
+function run(){
+ clearInterval(timer);$("res").hidden=true;$("go").disabled=true;$("go").textContent="Reading...";let i=0;
+ const step=()=>{if(i>=LIST.length){clearInterval(timer);return ask()}stage.innerHTML=`<div><div class="word">${LIST[i]}</div><div class="small">${i+1} of ${LIST.length}</div></div>`;i++};
+ step();timer=setInterval(step,1300);$("tag").textContent="Just read. No need to memorize.";
+}
+function ask(){
+ stage.innerHTML='<div style="display:grid;gap:14px;justify-items:center;width:100%"><p>Which of these words were on the list? Tap every one you remember seeing.</p><div class="pick">'+TEST.map((t,i)=>`<button data-i="${i}" aria-pressed="false">${t[0]}</button>`).join("")+'</div><button id="done" style="background:#ff4f00;color:#fff;border-color:#ff4f00;font-weight:600">Check my answers</button></div>';
+ $("tag").textContent="";$("go").disabled=false;$("go").textContent="Start over";
+ stage.querySelector(".pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true")});
+ $("done").onclick=score;
+}
+function score(){
+ const bs=[...stage.querySelectorAll(".pick button")];let hit=0,fa=0,lure=false;
+ bs.forEach((b,i)=>{const on=b.getAttribute("aria-pressed")=="true",k=TEST[i][1];b.disabled=true;if(k=="s"){if(on)hit++;b.classList.add("ok")}else if(on){fa++;b.classList.add("bad");if(k=="l")lure=true}});
+ $("done").remove();$("res").hidden=false;
+ $("rHit").textContent=hit+" of 4";$("rFalse").textContent=fa+(lure?', including "sleep"':"");
+ $("win").textContent=lure?'"Sleep" was never on the list.':'You caught it: "sleep" was never on the list.';$("win").style.color=lure?"var(--acc)":"var(--ok)";
+ $("why").textContent=lure?"Every word you read pointed at it, so your memory filled it in. It feels exactly like a real memory because, to your brain, it is one. In the original experiments people recalled the missing word about as often as words that were really shown.":"Most people don't. In the original experiments people recalled the missing word about as often as words that were really shown, and were just as sure of it. Try it on someone else.";
+ $("tag").innerHTML="Green outline: really on the list."+(fa?" <b>Orange: remembered, but never shown</b>":"");
+}
+$("go").onclick=run;intro();
+
+const cv=$("cv"),ctx=fit(cv);let lit=[],day=0,last=0;
+const big=x=>x>=1e9?(x/1e9).toFixed(1).replace(/\.0$/,"")+" billion":x>=1e6?(x/1e6).toFixed(1).replace(/\.0$/,"")+" million":Math.round(x).toLocaleString("en-US");
+let S={};
+function calc(){
+ const r=10**+$("rare").value,pop=Math.round(10**+$("pop").value),d=+$("days").value,lam=pop*d/r,p=1-Math.exp(-lam);
+ S={perDay:pop/r,pop};
+ $("rareV").textContent="1 in "+big(r);$("popV").textContent=pop==1?"just you":big(pop);$("daysV").textContent=d==1?"1 day":d+" days";
+ $("lam").innerHTML=lam>=100?big(lam):lam>=0.01?lam.toFixed(2):sup(lam);
+ $("pAny").textContent=p>0.9995?"over 99.9%":p>=0.001?(p*100).toFixed(p<0.1?2:1)+"%":(p*100).toPrecision(1)+"%";
+ $("win2").textContent=lam>=3?"Not a glitch: it would be strange if this never happened.":p>0.05?"Could easily happen. Nothing to wonder at.":"Genuinely surprising, for this few chances.";
+ $("win2").style.color=lam>=3?"var(--ok)":"var(--ink)";
+ $("tag2").innerHTML="Each dot is "+(pop<1000?"one chance in 1,000 of being you":big(pop/1000)+" people")+". <b>Day "+day+"</b>";
+ const n=+$("room").value;let q=1;for(let i=0;i<n;i++)q*=(365-i)/365;$("roomV").textContent=n;$("bday").textContent=((1-q)*100).toFixed(1)+"%";
+}
+function tick(t){
+ if(!RM&&t-last>700||!lit.length){last=t;day++;const pd=1-Math.exp(-S.perDay/1000);lit=[...Array(1000)].map(()=>Math.random()<pd);
+  $("tag2").innerHTML=$("tag2").innerHTML.replace(/Day \d+/,"Day "+day)}
+ const W=cv.clientWidth,H=cv.clientHeight-40,cols=W<480?25:40,rows=1000/cols,s=Math.min((W-28)/cols,(H-20)/rows),ox=(W-s*cols)/2,oy=(H-s*rows)/2+4;
+ ctx.clearRect(0,0,W,H+40);
+ for(let i=0;i<1000;i++){const x=ox+(i%cols+0.5)*s,y=oy+(Math.floor(i/cols)+0.5)*s;ctx.fillStyle=lit[i]?"#ff4f00":"#2e3135";ctx.beginPath();ctx.arc(x,y,lit[i]?Math.max(2.4,s*0.36):Math.max(1.3,s*0.2),0,7);ctx.fill()}
+ if(!RM)requestAnimationFrame(tick);
+}
+["rare","pop","days","room"].forEach(i=>$(i).addEventListener("input",()=>{calc();if(RM){lit=[];tick(0)}}));
+$("pc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("pop").value=b.dataset.p;$("days").value=b.dataset.d;calc();if(RM){lit=[];tick(0)}});
+cv.addEventListener("fit",()=>{if(RM)tick(0)});
+calc();requestAnimationFrame(tick);
+
+const REC=[
+ ["The Mandela effect: many people share a memory of something that never was","Shared false memories are real and reproducible. People pick the same wrong version of certain famous images, and why that one version wins is still being studied. Nothing suggests the past changed: records, film and print all agree with each other.","m","Real effect, ordinary cause",A("10.1177/09567976221108944","Prasad and Bainbridge (2022)")+"; "+A("10.1037/0278-7393.21.4.803","Roediger and McDermott (1995)")],
+ ["D&eacute;j&agrave; vu: this exact moment has happened before","Common in healthy people. It can be triggered in the lab by a new scene laid out like one you have seen and forgotten: the layout feels familiar while its source stays out of reach.","m","Largely explained",A("10.1016/j.concog.2011.12.010","Cleary and colleagues (2012)")+"; "+A("10.1037/0033-2909.129.3.394","Brown (2003)")],
+ ["Impossible coincidences","Rare events have billions of chances a day, and we notice the hits and forget the misses. Use the sliders above.","n","Explained",A("10.1080/01621459.1989.10478847","Diaconis and Mosteller (1989)")],
+ ["Objects vanish, or appear where they weren't","We see far less than we think. In a famous test about half of viewers counting basketball passes never noticed a person in a gorilla suit walk through the scene.","n","Explained",A("10.1068/p281059","Simons and Chabris (1999)")],
+ ["Some people are \"NPCs\" with no inner life","Inner experience varies a great deal between people: some think in words most of the time, others almost never, and much of everyone's day runs on habit. None of that makes a person less conscious, and the label is a way of dismissing people, not a finding.","n","Myth",A("10.1016/j.concog.2007.12.006","Heavey and Hurlburt (2008)")+"; "+A("10.1037/0022-3514.83.6.1281","Wood, Quinn and Kashy (2002)")]
+];
+$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

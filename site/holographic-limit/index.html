@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holographic Storage Limit · Are We Simulated?</title>
+<meta name="description" content="Every region of space has a maximum number of bits it can hold, and the limit grows with its surface, not its volume. Compare a hard drive, a brain, a black hole and the universe against their caps.">
+<link rel="canonical" href="https://arewesimulated.com/holographic-limit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141517">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Are We Simulated?">
+<meta property="og:title" content="Holographic Storage Limit · Are We Simulated?"><meta property="og:description" content="Every region of space has a maximum number of bits it can hold, and the limit grows with its surface, not its volume. Compare a hard drive, a brain, a black hole and the universe against their caps.">
+<meta property="og:url" content="https://arewesimulated.com/holographic-limit/"><meta property="og:image" content="https://arewesimulated.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arewesimulated.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#5fc287);--no:light-dark(#a3271b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--mut);max-width:68ch;margin:0}p{max-width:72ch}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+a.s{color:var(--acc)}
+button,select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.scope{position:relative;min-height:440px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:14px;right:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
+.tag b{color:#ff8a4d;font-weight:500}
+.host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px;font-weight:500}
+.ctl label span{color:var(--mut);font-weight:400;font-family:"Geist Mono",monospace;font-size:13px;white-space:nowrap}
+.ctl input[type=range]{margin-inline:0;width:100%;accent-color:var(--acc);height:28px}.ctl select{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:0 12px}
+.read{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row b{flex:none;font:500 14px "Geist Mono",monospace;white-space:nowrap}
+[hidden]{display:none!important}
+.win{font-weight:600;font-size:17px}.note{font-size:13px;color:var(--mut);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .k{font:500 13px "Geist Mono",monospace;color:var(--acc);margin-bottom:6px;display:block}
+.big{font:500 clamp(22px,3.4vw,32px) "Geist Mono",monospace;color:var(--ink)!important}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;font-size:14px;color:var(--mut)}.tbl .st{font-size:14px;color:var(--mut)}
+.v{font:500 13px "Geist Mono",monospace;white-space:nowrap}.v.y{color:var(--ok)}.v.n{color:var(--no)}.v.m{color:var(--acc)}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.scope{min-height:340px}}
+@media(max-width:600px){.tbl{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+.meter{display:grid;gap:10px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14.5px}
+.mbar{height:20px;background:var(--bg);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.mbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);opacity:.25}.mbar s{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.mrow b{font:500 13.5px "Geist Mono",monospace;text-align:right;white-space:nowrap}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.grow .scope{min-height:320px}
+@media(max-width:760px){.grow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mrow{grid-template-columns:96px minmax(0,1fr) 92px;font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!--HDR-->
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr *{box-sizing:border-box}
+.hdr-row{padding:0 max(5vw,16px)}.hdr-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2px}
+.hdr a,.hdr button{display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--mut);font:inherit;font-size:14.5px}
+.hdr a:hover,.hdr button:hover{color:var(--ink)}.hdr a:focus-visible,.hdr button:focus-visible{color:var(--ink);outline:2px solid var(--acc);outline-offset:-3px}
+.hdr .brand{flex:none;gap:8px;min-height:52px;margin-right:auto;padding-right:14px;font-size:16px;font-weight:600;color:var(--ink)}
+.hdr .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.hdr .site{display:flex;align-items:center;gap:2px}.hdr .grp{position:relative}
+.hdr .top{gap:7px;min-height:52px;padding:0 11px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.hdr .top.cur{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}.hdr .grp.open>.top{color:var(--ink)}
+.hdr button.top::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);opacity:.7}
+.hdr .pop{display:none;position:absolute;top:100%;left:0;min-width:210px;padding:6px;background:var(--pan);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 16px 30px -18px #000}
+.hdr .grp.r .pop{left:auto;right:0}.hdr .grp.open .pop{display:block}
+.hdr .pop a{min-height:40px;padding:0 12px;border-radius:8px;color:var(--ink)}.hdr .pop a:hover{background:var(--bg)}
+.hdr .pop a[aria-current]{color:var(--acc);font-weight:500}
+.hdr .burger{display:none}
+.hdr .sub{border-top:1px solid var(--line)}.hdr .sub .hdr-in{overflow-x:auto;scrollbar-width:none}
+.hdr .sub span{flex:none;margin-right:10px;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr .sub a{flex:none;min-height:44px;padding:0 10px;font-size:13.5px}.hdr .sub a.on{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+@media(hover:hover) and (min-width:981px){.hdr .grp:hover .pop{display:block}.hdr .grp:hover>.top{color:var(--ink)}}
+@media(max-width:980px){
+.hdr .burger{display:flex;gap:9px;min-height:52px;padding:0 4px 0 12px;background:none;border:0;border-radius:0;cursor:pointer;color:var(--ink);font-weight:500}
+.hdr .burger i{width:18px;height:12px;border-top:2px solid;border-bottom:2px solid;position:relative}.hdr .burger i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid}
+.hdr .site{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 110px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,16px) 22px;background:var(--pan);border-bottom:1px solid var(--line);box-shadow:0 22px 30px -22px #000}
+.hdr.open .site{display:flex}
+.hdr .grp>.top{pointer-events:none;min-height:0;padding:16px 0 4px;border:0;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr button.top::after{display:none}
+.hdr .pop{display:block;position:static;min-width:0;padding:0;background:none;border:0;box-shadow:none}
+.hdr .pop a,.hdr a.top{min-height:44px;padding:0;border:0;font-size:16px;font-weight:400;color:var(--ink);white-space:normal}
+.hdr a.top{margin-top:10px;border-top:1px solid var(--line);border-radius:0}
+}
+@media(max-width:680px){.hdr .sub span{display:none}}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
+</style>
+<div class="hdr">
+<div class="hdr-row"><div class="hdr-in"><a class="brand" href="/" aria-label="Are We Simulated? home"><i></i><span>Are We Simulated?</span></a><button class="burger" aria-expanded="false" aria-controls="site-menu"><i></i>Menu</button><nav class="site" id="site-menu" aria-label="Site"><div class="grp"><button class="top" aria-expanded="false">The Bench</button><div class="pop"><a href="/">Test bench</a><a href="/#detectors">Detectors</a><a href="/#bench-sec">Mystery mode</a></div></div><div class="grp"><button class="top cur" aria-expanded="false">Physics</button><div class="pop"><a href="/gravity/">Gravity</a><a href="/light-speed/">Light speed</a><a href="/holographic-limit/" aria-current="page">Holographic limit</a><a href="/compute-budget/">Compute budget</a><a href="/error-codes/">Error codes</a></div></div><div class="grp"><button class="top" aria-expanded="false">Life and math</button><div class="pop"><a href="/fibonacci/">Fibonacci</a></div></div><div class="grp"><button class="top" aria-expanded="false">Arguments</button><div class="pop"><a href="/#drake">Drake Equation</a><a href="/#fermi">Fermi Paradox</a><a href="/#bostrom">Bostrom's argument</a></div></div><div class="grp"><button class="top" aria-expanded="false">Myths</button><div class="pop"><a href="/glitches/">Glitch reports</a></div></div><a class="top" href="/#verdict">Verdict</a><div class="grp r"><button class="top" aria-expanded="false">About</button><div class="pop"><a href="/guide/">Guide &amp; FAQ</a><a href="/disclaimer/">Disclaimer &amp; privacy</a></div></div></nav></div></div>
+<nav class="hdr-row sub" aria-label="On this page"><div class="hdr-in"><span>On this page</span><a href="#cap">Storage cap</a><a href="#area">Area, not volume</a><a href="#fill">How full is it</a><a href="#claims">Claims</a><a href="#verdict">Verdict</a></div></nav>
+</div>
+<script>{const h=document.querySelector('.hdr'),G=[...h.querySelectorAll('.grp')],bg=h.querySelector('.burger');
+const shut=x=>G.forEach(g=>{if(g!==x){g.classList.remove('open');g.firstElementChild.setAttribute('aria-expanded','false')}});
+const all=()=>{shut();h.classList.remove('open');bg.setAttribute('aria-expanded','false')};
+G.forEach(g=>g.firstElementChild.addEventListener('click',()=>{shut(g);g.firstElementChild.setAttribute('aria-expanded',g.classList.toggle('open'))}));
+bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',h.classList.toggle('open')));
+addEventListener('click',e=>{if(!h.contains(e.target)||e.target.closest('.site a'))all()});
+addEventListener('keydown',e=>{if(e.key=='Escape'){all();if(h.contains(document.activeElement))document.activeElement.blur()}});}
+{const L=[...document.querySelectorAll('.hdr .sub a')],S=()=>L.map(a=>document.getElementById(a.hash.slice(1)));let cur=-1;
+const spy=()=>{let i=0;S().forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<150)i=k});if(i===cur)return;cur=i;L.forEach((a,k)=>a.classList.toggle('on',k===i));const a=L[i],b=a.parentNode;b.scrollLeft=a.offsetLeft-b.offsetLeft-(b.clientWidth-a.offsetWidth)/2};
+addEventListener('scroll',spy,{passive:true});spy()}</script>
+<!--/HDR-->
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>The universe has a storage limit. Is that a quota?</h1>
+<p class="lede">Physics puts a hard ceiling on how much information fits in any region of space, counted in bits. Stranger still, the ceiling depends on the region's surface, not its volume. Pick a region and see how close it comes to full.</p>
+</div></header>
+
+<section class="band" id="cap" style="padding-top:8px"><div class="wrap">
+<div class="bench">
+ <div class="scope"><canvas id="cv" role="img" aria-label="A scale from one bit to ten to the 125 bits, with a marker for what the region holds and a marker for its limit"></canvas><div class="tag" id="tag"></div></div>
+ <div class="host">
+  <div class="ctl"><label for="pre">Region</label>
+   <select id="pre"><option value="0">A 20 TB hard drive</option><option value="1" selected>A human brain</option><option value="2">A black hole with the Sun's mass</option><option value="3">The observable universe</option><option value="-1">Custom</option></select></div>
+  <div class="ctl"><label for="rad">Radius <span id="radV"></span></label><input id="rad" type="range" min="-3" max="27" step="0.01" value="-1.15"></div>
+  <div class="ctl"><label for="mas">Mass inside <span id="masV"></span></label><input id="mas" type="range" min="-3" max="54" step="0.01" value="0.15"></div>
+  <div class="read">
+   <div class="row">Limit set by its mass (Bekenstein)<b id="bek"></b></div>
+   <div class="row">Limit set by its surface (holographic)<b id="hol"></b></div>
+   <div class="row">The cap: the smaller of the two<b id="cap2"></b></div>
+   <div class="row" id="holdRow">What it actually holds<b id="hold"></b></div>
+   <div class="win" id="win"></div>
+   <p class="note" id="why"></p>
+  </div>
+  <p class="note">Bits = entropy &divide; ln 2. Mass limit: 2&pi;RMc &divide; (&#295; ln 2). Surface limit: one quarter of the area in Planck units, &divide; ln 2. Regions are treated as spheres; "what it holds" figures are estimates, sourced below.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="area"><div class="wrap">
+<h2>The strange part: the cap grows with the surface, not the space inside</h2>
+<p>A warehouse twice as wide, deep and tall holds eight times the boxes. Information doesn't work that way. Double the radius of a region and its largest possible content only quadruples, because the limit counts the area of the boundary. Scale a region up and see the two pull apart.</p>
+<div class="grow">
+ <div class="scope"><canvas id="cv2" role="img" aria-label="A grid whose edge cells are lit and inner cells are dim"></canvas><div class="tag">Flat picture, one dimension down: <b>edge cells</b> set the limit</div></div>
+ <div class="host">
+  <div class="ctl"><label for="k">Make the region this many times wider <span id="kV"></span></label><input id="k" type="range" min="1" max="40" step="1" value="6"></div>
+  <div class="row">Space inside grows by<b id="kVol"></b></div>
+  <div class="row">Storage limit grows by<b id="kArea"></b></div>
+  <div class="row">Allowed bits per unit of space<b id="kDen"></b></div>
+  <p class="note">So the bigger the region, the emptier it must be on average. Pack matter in more densely than this and the region collapses into a black hole, which is exactly the object that sits at the limit.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="fill"><div class="wrap">
+<h2>How full is the drive?</h2>
+<p>Each bar is a log scale from 1 bit to 10<sup>125</sup> bits. Grey is the cap. Orange is what the region holds. Everything we build or grow is almost perfectly empty by this measure; only a black hole is full.</p>
+<div class="meter" id="met"></div>
+<p class="note" style="margin-top:12px">Hard drive: its rated capacity. Brain: about 10<sup>14</sup> synapses at roughly 4.7 bits each (<a class="s" href="https://doi.org/10.7554/eLife.10778" target="_blank" rel="noopener">Bartol and colleagues, 2015</a>), a rough order of magnitude, not a measurement of memory. Black hole: <a class="s" href="https://doi.org/10.1103/PhysRevD.7.2333" target="_blank" rel="noopener">Bekenstein (1973)</a>. Universe: entropy inside the cosmic event horizon and of the horizon itself, from <a class="s" href="https://arxiv.org/abs/0909.3983" target="_blank" rel="noopener">Egan and Lineweaver (2010)</a>.</p>
+</div></section>
+
+<section class="band" id="claims"><div class="wrap">
+<h2>Four claims, and where each stands</h2>
+<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+</div></section>
+
+<section class="band" id="verdict"><div class="wrap">
+<h2>Does a storage cap mean someone set a quota?</h2>
+<p>It sounds like one. Physics that counts bits, with a hard ceiling per region, is the closest thing in nature to a line in a hosting contract. A designer saving memory would want exactly this.</p><p>But the cap is not an extra rule bolted on. It falls out of two things already in the model: quantum mechanics, which makes states countable, and gravity, which collapses anything too dense into a black hole. A universe with no host at all would have the same ceiling. Both stories predict it, so seeing it favors neither.</p>
+<div class="cards">
+ <div class="card"><span class="k">Likelihood ratio for "simulated"</span><p class="big">&asymp; 1</p></div>
+ <div class="card"><span class="k">What would move it</span><p>A region caught holding more than its limit. Or direct signs that space is made of discrete cells, like the noise the <a class="s" href="/#record">Holometer looked for and did not find</a>.</p></div>
+ <div class="card"><span class="k">The fair takeaway</span><p>The universe has a maximum information density, and we are nowhere near it. That is a real and strange fact about physics. It is not yet evidence about who, if anyone, is paying for the storage.</p></div>
+</div>
+<p style="margin-top:22px"><a class="s" href="/#verdict">See every test in the evidence ledger</a> &middot; <a class="s" href="/compute-budget/">Next: the compute budget</a></p>
+</div></section>
+
+<!--FOOT-->
+<footer class="ft"><div class="ft-in">
+<a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+<span>If the bench made you think, a coffee keeps it running.</span>
+<span>&copy; ResilientMind AI LLC 2026 | Joseph C McGinty Jr &middot; <a href="/">test bench</a> &middot; <a href="/guide/">guide &amp; FAQ</a> &middot; <a href="/disclaimer/">disclaimer &amp; privacy</a> &middot; a thought experiment, not a physics result</span>
+</div></footer>
+<style>.ft{border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px;text-align:center}.ft-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ft span{color:var(--mut);font-size:14px}.ft a{color:var(--mut)}.ft a.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.ft a.coffee:hover{filter:brightness(1.08)}.ft a.coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
+<!--/FOOT-->
+<script>
+{
+const $=id=>document.getElementById(id);
+const sup=(x,d=1)=>{if(!isFinite(x)||x<=0)return "0";let e=Math.floor(Math.log10(x)),m=x/10**e;if(+m.toFixed(d)>=10){m=1;e++}return (e>=-2&&e<4?Number(x.toPrecision(d+1)).toLocaleString("en-US"):m.toFixed(d)+"&times;10<sup>"+e+"</sup>")};
+const pow=(x)=>"10<sup>"+Math.round(Math.log10(x))+"</sup>";
+const A=(u,t)=>`<a class="s" href="${u.startsWith("http")?u:u.startsWith("10.")?"https://doi.org/"+u:"https://arxiv.org/abs/"+u}" target="_blank" rel="noopener">${t}</a>`;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fit(cv){const c=cv.getContext("2d"),f=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0);cv.dispatchEvent(new Event("fit"))};new ResizeObserver(f).observe(cv);f();return c}
+const G=6.674e-11,c=2.998e8,hb=1.0546e-34,lp2=2.6123e-70,LN2=Math.LN2;
+// name, radius m, mass kg, bits held (null = unknown), note
+const PRE=[["hard drive",0.09,0.7,1.6e14,"A 20 TB drive is rated at 1.6&times;10<sup>14</sup> bits."],
+ ["brain",0.07,1.4,4.7e14,"A rough estimate from synapse counts. Nobody knows the real figure."],
+ ["black hole",2953,1.989e30,null,"A black hole holds exactly its limit. Nothing else does."],
+ ["universe",1.485e26,1.17e53,3.1e104/LN2,"Radius here is the cosmic event horizon, 15.7 billion light-years."]];
+const bek=(R,M)=>2*Math.PI*R*M*c/(hb*LN2),hol=R=>Math.PI*R*R/(lp2*LN2),rs=M=>2*G*M/c/c;
+const fmtR=R=>R>=9.461e15?sup(R/9.461e15)+" light-years":R>=1e3?sup(R/1e3)+" km":R>=1?sup(R)+" m":R>=0.01?sup(R*100)+" cm":sup(R*1000)+" mm";
+const fmtM=M=>M>=1.989e29?sup(M/1.989e30)+" Suns":M>=1e3?sup(M/1e3)+" t":M>=1?sup(M)+" kg":sup(M*1000)+" g";
+const cv=$("cv"),ctx=fit(cv);let st={};
+function calc(fromPreset){
+ const i=+$("pre").value;
+ if(fromPreset&&i>=0){$("rad").value=Math.log10(PRE[i][1]);$("mas").value=Math.log10(PRE[i][2])}
+ const R=10**+$("rad").value,M=10**+$("mas").value,b=bek(R,M),h=hol(R),bh=R<=rs(M)*1.001,cap=Math.min(b,h);
+ let held=i>=0?PRE[i][3]:null;if(i==2)held=cap;
+ st={R,M,b,h,cap,held,bh};
+ $("radV").innerHTML=fmtR(R);$("masV").innerHTML=fmtM(M);
+ $("bek").innerHTML=sup(b)+" bits";$("hol").innerHTML=sup(h)+" bits";$("cap2").innerHTML=sup(cap)+" bits";
+ $("holdRow").hidden=held==null;if(held!=null)$("hold").innerHTML=sup(held)+" bits";
+ $("win").textContent=bh?"That much mass in that little space is a black hole.":held!=null?(held>=cap*0.999?"Full: this region holds everything physics allows.":"It uses 1 part in "+("10^"+Math.round(Math.log10(cap/held)))+" of its limit."):"Set by you: move the sliders and watch the two limits trade places.";
+ $("win").innerHTML=$("win").textContent.replace(/10\^(\d+)/,"10<sup>$1</sup>");
+ $("win").style.color=bh?"var(--acc)":"var(--ink)";
+ $("why").innerHTML=bh?"Past this point the mass limit would exceed the surface limit, and gravity steps in. The surface limit is the one that holds.":i>=0?PRE[i][4]:"For ordinary objects the mass limit is far lower than the surface limit. They meet exactly when the region becomes a black hole.";
+ $("tag").innerHTML="Radius <b>"+fmtR(R).replace(/&times;/g,"×").replace(/<sup>(-?\d+)<\/sup>/g,"^$1")+"</b>, cap <b>10^"+Math.log10(cap).toFixed(1)+"</b> bits";
+ draw();
+}
+function draw(){
+ const W=cv.clientWidth,H=cv.clientHeight;if(!st.cap)return;ctx.clearRect(0,0,W,H);
+ const x0=28,x1=W-28,y=H*0.5,X=v=>x0+(x1-x0)*Math.min(125,Math.max(0,Math.log10(v)))/125;
+ ctx.font="12px 'Geist Mono',monospace";ctx.textAlign="center";
+ ctx.strokeStyle="#3a3e43";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ for(let e=0;e<=125;e+=25){const x=x0+(x1-x0)*e/125;ctx.strokeStyle="#6b6f76";ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();ctx.fillStyle="#9aa0a6";ctx.fillText(e?"10^"+e:"1 bit",x,y+24)}
+ const xc=X(st.cap);ctx.fillStyle="rgba(214,218,222,.16)";ctx.fillRect(x0,y-16,xc-x0,32);
+ const pin=(x,col,l1,l2,up)=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;const yy=up?y-74:y+78;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,yy+(up?16:-22));ctx.stroke();ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+  ctx.textAlign=x>W*0.7?"end":x<W*0.3?"start":"center";ctx.font="500 13px 'Geist Mono',monospace";ctx.fillText(l1,x,yy);ctx.font="12px 'Geist Mono',monospace";ctx.fillStyle="#9aa0a6";ctx.fillText(l2,x,yy+(up?-16:16))};
+ pin(xc,"#d6dade","the cap","10^"+Math.log10(st.cap).toFixed(1)+" bits",true);
+ if(st.held!=null){const xh=X(st.held);ctx.fillStyle="#ff4f00";ctx.fillRect(x0,y-16,xh-x0,32);pin(xh,"#ff8a4d","what it holds","10^"+Math.log10(st.held).toFixed(1)+" bits",false)}
+ ctx.textAlign="start";
+}
+cv.addEventListener("fit",draw);
+$("pre").addEventListener("change",()=>calc(true));
+["rad","mas"].forEach(i=>$(i).addEventListener("input",()=>{$("pre").value="-1";calc(false)}));
+calc(true);
+
+const cv2=$("cv2"),c2=fit(cv2);
+function grow(){
+ const k=+$("k").value;$("kV").textContent="×"+k;$("kVol").innerHTML="×"+(k**3).toLocaleString("en-US");$("kArea").innerHTML="×"+(k*k).toLocaleString("en-US");$("kDen").innerHTML=k==1?"the same":"1/"+k+" as much";
+ const W=cv2.clientWidth,H=cv2.clientHeight-34,n=k+1,s=Math.min(W,H)*0.8/n,ox=(W-s*n)/2,oy=(H-s*n)/2+6;c2.clearRect(0,0,W,H+34);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const e=i==0||j==0||i==n-1||j==n-1;c2.fillStyle=e?"#ff4f00":"#2a2d31";c2.fillRect(ox+i*s+0.75,oy+j*s+0.75,Math.max(1,s-1.5),Math.max(1,s-1.5))}
+}
+cv2.addEventListener("fit",grow);$("k").addEventListener("input",grow);grow();
+
+const rows=PRE.map(p=>{const cap=Math.min(bek(p[1],p[2]),hol(p[1]));return [p[0],p[3]==null?cap:p[3],cap]});
+rows.push(["universe's horizon",2.6e122/LN2,hol(1.485e26)]);
+const LAB={"hard drive":"20 TB hard drive","brain":"Human brain","black hole":"Solar-mass black hole","universe":"Everything in the universe","universe's horizon":"The universe's own horizon"};
+$("met").innerHTML=rows.map(r=>`<div class="mrow"><span>${LAB[r[0]]}</span><div class="mbar"><i style="width:${Math.log10(r[2])/1.25}%"></i><s style="width:${Math.log10(r[1])/1.25}%"></s></div><b>${pow(r[1])} of ${pow(r[2])}</b></div>`).join("");
+
+const REC=[
+ ["Any region has a maximum amount of information","Yes. Bekenstein showed in 1981 that entropy is bounded by the size and energy of a system, and black holes saturate the bound.","y","Holds up",A("10.1103/PhysRevD.23.287","Bekenstein (1981)")],
+ ["The limit goes with area, so the world is a hologram","The area law is solid for black holes. The stronger idea, that everything inside a region is encoded on its boundary, is a conjecture: precise in certain model universes, unproven for ours.","m","Partly",A("gr-qc/9310026","'t Hooft (1993)")+"; "+A("hep-th/9409089","Susskind (1995)")+"; "+A("hep-th/0203101","Bousso (2002)")],
+ ["Space is made of Planck-size pixels","The bound counts states. It does not say space is a grid, and an experiment built to hear one kind of pixel noise heard nothing.","n","Not shown",A("1703.08503","Holometer (2017)")],
+ ["A cap proves someone is rationing memory","The cap follows from gravity plus quantum mechanics with no extra rule. A universe nobody built would have it too.","n","Doesn't follow",A("hep-th/0203101","Bousso (2002)")]
+];
+$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
