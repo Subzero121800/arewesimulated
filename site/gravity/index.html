@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Test Bench · Are We Simulated?</title>
+<meta name="description" content="Why is gravity so weak? Lift a paperclip with a magnet, read the forces from the clip's side instead of the Earth's, compare the four forces on a log scale, and turn a dial to see how finely the Higgs mass must be tuned.">
+<link rel="canonical" href="https://arewesimulated.com/gravity/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141517">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Are We Simulated?">
+<meta property="og:title" content="Gravity Test Bench · Are We Simulated?"><meta property="og:description" content="Why is gravity so weak? Lift a paperclip with a magnet, read the forces from the clip's side instead of the Earth's, compare the four forces on a log scale, and turn a dial to see how finely the Higgs mass must be tuned.">
+<meta property="og:url" content="https://arewesimulated.com/gravity/"><meta property="og:image" content="https://arewesimulated.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arewesimulated.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#5fc287);--blu:light-dark(#1f5fbf,#6ea8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--mut);max-width:68ch;margin:0}p{max-width:72ch}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav b{flex:none;font-weight:600;margin-right:10px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:0 12px;min-height:48px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--acc);outline:none}
+@media(max-width:600px){.nav b{display:none}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<b><i></i>Gravity Test Bench</b>
+<a href="#clip">Paperclip</a><a href="#frames">Who's winning</a><a href="#ladder">Force ladder</a><a href="#light">Gravity isn't weak</a><a href="#tuning">The tuning dial</a><a href="#answers">Explanations</a><a href="#verdict">Verdict</a><a href="/">Main bench</a>
+</div></nav>
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>A fridge magnet beats the whole Earth. Or does it?</h1>
+<p class="lede">The classic line: a tiny magnet lifts a paperclip against the pull of an entire planet, so gravity must be absurdly weak. That's true, and it's also a question of perspective. Run the test, then read the forces from the paperclip's side instead of the Earth's.</p>
+</div></header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.scope{position:relative;min-height:440px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
+.tag b{color:#ff8a4d;font-weight:500}
+.host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
+.modes button{border:0;background:transparent}.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.ctl label span{color:var(--mut);font-weight:400;font-family:"Geist Mono",monospace;font-size:13px;white-space:nowrap}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}.ctl select{width:100%}
+.read{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row b{font:500 14px "Geist Mono",monospace;white-space:nowrap}
+.win{font-weight:600;font-size:17px}.note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.scope{min-height:340px}}
+</style>
+<section class="band" id="clip" style="padding-top:8px"><div class="wrap">
+<div class="bench">
+ <div class="scope"><canvas id="cv" aria-label="A paperclip on a table under a magnet, with force arrows"></canvas><div class="tag" id="tag"></div></div>
+ <div class="host">
+  <div class="modes" role="group" aria-label="Point of view">
+   <button id="vClip" aria-pressed="true">Clip's view</button><button id="vEarth" aria-pressed="false">Earth's view</button>
+  </div>
+  <div class="ctl"><label for="mag">Magnet</label>
+   <select id="mag">
+    <option value="0">Flexible fridge magnet</option>
+    <option value="1" selected>Ceramic disc, 20 mm</option>
+    <option value="2">Neodymium disc, 10 mm</option>
+    <option value="3">Neodymium disc, 25 mm</option>
+   </select></div>
+  <div class="ctl"><label for="gap">Gap, magnet to clip <span id="gapV"></span></label><input id="gap" type="range" min="0" max="40" step="0.5" value="6"></div>
+  <div class="ctl"><label for="mass">Clip mass <span id="massV"></span></label><input id="mass" type="range" min="0.3" max="5" step="0.1" value="1"></div>
+  <div class="read">
+   <div class="row">Whole Earth pulls the clip down<b id="fg"></b></div>
+   <div class="row">Magnet pulls the clip up<b id="fm"></b></div>
+   <div class="win" id="win"></div>
+   <div class="row">Mass you'd need at this gap to pull as hard by gravity<b id="eq"></b></div>
+   <p class="note" id="eqN"></p>
+  </div>
+  <p class="note">Simplified magnet model: pull falls off steeply with distance (about the fourth power of gap over magnet size). Real numbers vary with the clip's steel and shape.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .k{font:500 13px "Geist Mono",monospace;color:var(--acc);margin-bottom:6px;display:block}
+</style>
+<section class="band" id="frames"><div class="wrap">
+<h2>Who's beating gravity right now? Almost everything.</h2>
+<p>Here's the relational point. The magnet isn't fighting the Earth. It's fighting about 0.01 newtons acting on one gram of steel. That's all the Earth's pull is from the clip's side. And the magnet isn't special: the table under the clip was already beating the entire planet before the magnet showed up.</p>
+<div class="cards">
+ <div class="card"><span class="k">The table</span><p>Electrons in the tabletop push back on the electrons in the clip. Electromagnetism holds the clip up against all 6&times;10<sup>24</sup> kg of Earth, all day, with no effort.</p></div>
+ <div class="card"><span class="k">Your floor</span><p>You're doing it now. The floor's electromagnetic push balances the whole planet's pull on your body, using a layer of atoms a few nanometers thick.</p></div>
+ <div class="card"><span class="k">The magnet</span><p>Just one more electromagnetic push, this time from above. It only has to beat the clip's weight, not the Earth's mass. Up close, that's easy.</p></div>
+ <div class="card"><span class="k">Free fall</span><p>Drop the table away and the clip feels no force at all. In Einstein's picture, gravity isn't a push; it's the shape of spacetime. What you feel as "weight" is the table stopping you from following it.</p></div>
+</div>
+</div></section>
+
+<style>
+.ladder{display:grid;gap:10px;margin-top:10px}
+.lrow{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:15px}
+.lbar{height:22px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--ink)}.lrow.g .lbar i{background:var(--acc)}
+.lrow b{font:500 14px "Geist Mono",monospace;text-align:right;white-space:nowrap}
+.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.big{font:500 clamp(22px,3.4vw,34px) "Geist Mono",monospace}
+@media(max-width:600px){.lrow{grid-template-columns:92px minmax(0,1fr) 84px;font-size:13.5px}}
+</style>
+<section class="band" id="ladder"><div class="wrap">
+<h2>The force ladder: gravity sits 36 rungs below everything else</h2>
+<p>Relative strength of the four forces between two protons at close range, on a log scale. Each bar step is a factor of ten. Gravity's bar is there; it's just that small.</p>
+<div class="ladder" id="lad"></div>
+<div class="pair"><label for="pr">Compare electric repulsion with gravity between</label>
+ <select id="pr"><option value="e">two electrons</option><option value="p" selected>two protons</option><option value="a">two alpha particles</option></select></div>
+<p>Electric force is <span class="big" id="ratio"></span> times stronger, at any distance, since both fall off as 1/r&sup2;.</p>
+<p class="note">Strengths here use dimensionless coupling values commonly quoted for protons at about 1 femtometer. The weak force value depends strongly on energy; treat it as an order of magnitude. Constants (G, the electron, proton and alpha masses, the Planck mass) are the <a href="https://doi.org/10.1103/RevModPhys.93.025010" target="_blank" rel="noopener" style="color:var(--acc)">CODATA 2018 recommended values</a>.</p>
+</div></section>
+
+<section class="band" id="light"><div class="wrap">
+<h2>Maybe gravity isn't weak. Maybe particles are light.</h2>
+<p>This is where perspective changes the question. Gravity has a natural mass scale built into it: the Planck mass, about 22 micrograms, roughly a speck of dust. Two Planck masses attract by gravity about as strongly as two electric charges repel. Gravity only looks feeble because the particles we're made of are tiny next to that scale.</p>
+<div class="cards">
+ <div class="card"><span class="k">Proton mass &divide; Planck mass</span><p class="big" id="mr"></p></div>
+ <div class="card"><span class="k">Square it: gravity's coupling for protons</span><p class="big" id="ag"></p></div>
+ <div class="card"><span class="k">So the real question</span><p>Not "why is gravity weak?" but "why are particle masses about 10<sup>19</sup> times smaller than gravity's own scale?" That's the hierarchy problem.</p></div>
+</div>
+<p>And it explains why gravity still runs the universe. Electric charges come in plus and minus and cancel, so a planet is almost perfectly neutral. Mass only adds. Gravity never cancels, so at the scale of moons, stars and galaxies, the weakest force is the only one left standing.</p>
+</div></section>
+
+<style>
+.dial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.bars{display:grid;gap:8px}.bars div{height:26px;border-radius:6px;background:var(--ink);transition:width .25s}
+.bars .neg{background:var(--acc)}.bars .res{background:var(--ok);min-width:3px}
+.blab{font-size:13.5px;color:var(--mut)}
+@media(max-width:760px){.dial{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tuning"><div class="wrap">
+<h2>The tuning dial: how precise does the Higgs mass have to be?</h2>
+<p>The Higgs boson weighs about 125 GeV. Quantum effects, mostly from the top quark, try to drag its mass up toward whatever the highest energy scale in physics is. If nothing new appears before the Planck scale, the Higgs's starting value and those corrections must cancel almost perfectly, leaving 125 GeV behind. Slide the scale where new physics shows up and watch how fine the cancellation gets.</p>
+<div class="dial">
+ <div class="host">
+  <div class="ctl"><label for="cut">New physics appears at <span id="cutV"></span></label><input id="cut" type="range" min="3" max="19.09" step="0.01" value="19.09"></div>
+  <div class="row">Cancellation needed<b id="tune"></b></div>
+  <div class="row">Matching digits<b id="digs"></b></div>
+  <p class="note">Estimate: top-quark loop, correction &asymp; (3y<sub>t</sub>&sup2;/8&pi;&sup2;) &Lambda;&sup2; with y<sub>t</sub> &asymp; 0.94. Order of magnitude only. Higgs mass from the <a href="https://arxiv.org/abs/1503.07589" target="_blank" rel="noopener" style="color:var(--acc)">combined ATLAS and CMS measurement (2015)</a>; the naturalness argument is laid out in <a href="https://arxiv.org/abs/0801.2562" target="_blank" rel="noopener" style="color:var(--acc)">Giudice (2008)</a>.</p>
+ </div>
+ <div class="bars" aria-label="Bare mass squared, quantum correction, and what's left">
+  <span class="blab">Starting value (bare mass&sup2;)</span><div id="b1" style="width:100%"></div>
+  <span class="blab">Quantum correction, opposite sign</span><div class="neg" id="b2" style="width:100%"></div>
+  <span class="blab">What's left: the 125 GeV Higgs we measure</span><div class="res" id="b3"></div>
+ </div>
+</div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;font-size:14px;color:var(--mut)}
+.st{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+</style>
+<section class="band" id="answers"><div class="wrap">
+<h2>Six explanations on the table, and where each stands</h2>
+<table class="tbl stack"><thead><tr><th>Idea</th><th>What it says</th><th>Status</th><th>Source</th></tr></thead><tbody id="ans"></tbody></table>
+</div></section>
+
+<section class="band" id="verdict"><div class="wrap">
+<h2>Does a tuned hierarchy point to a simulation?</h2>
+<p>It's tempting: a number set to 1 part in 10<sup>32</sup> looks like a config value someone typed in. But the bench has to be honest about what this evidence can do. A simulator could pick any value, tuned or not. A multiverse picks tuned values through selection. A deeper theory could make the small number inevitable. All three predict the universe we see, so the observation doesn't favor any of them.</p>
+<div class="cards">
+ <div class="card"><span class="k">Likelihood ratio for "simulated"</span><p class="big">&asymp; 1</p></div>
+ <div class="card"><span class="k">What would move it</span><p>A hint the tuning has structure, like constants that drift, snap to round values, or break at a resolution limit. That's what the main bench's detectors look for.</p></div>
+ <div class="card"><span class="k">The perspective lesson</span><p>The magnet doesn't beat the Earth. It beats one gram's worth of the Earth's pull. The hierarchy problem may be the same kind of illusion, or it may be a real clue. Nobody knows yet.</p></div>
+</div>
+<p style="margin-top:22px"><a href="/" style="color:var(--acc)">Back to the main Simulation Test Bench</a></p>
+</div></section>
+
+<footer class="bmc"><div class="wrap">
+<a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+<span>If the bench made you think, a coffee keeps it running.</span>
+<span>&copy; ResilientMind AI LLC 2026 | Joseph C McGinty Jr &middot; <a href="/">main bench</a> &middot; <a href="/guide/">guide &amp; FAQ</a> &middot; <a href="/disclaimer/">disclaimer &amp; privacy</a> &middot; a model, not a measurement</span>
+</div></footer>
+<style>.bmc{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center}.bmc .wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 max(5vw,16px)}
+.bmc a{color:var(--mut)}.bmc a.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.bmc a.coffee:hover{filter:brightness(1.08)}.bmc a.coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.bmc span{color:var(--mut);font-size:14px}</style>
+
+<script>
+{
+const G=6.674e-11,g=9.81,ke=8.988e9,qe=1.602e-19,me=9.109e-31,mp=1.6726e-27,ma=6.6447e-27,MP=2.176e-8,mh=125.1,MPl=1.22e19;
+const MAG=[{n:"fridge",F0:0.06,d0:1.2,w:60,h:8,c:"#6b6f76"},{n:"ceramic",F0:1.2,d0:5,w:70,h:22,c:"#55595f"},{n:"neo10",F0:2.5,d0:3.2,w:38,h:12,c:"#b9bec5"},{n:"neo25",F0:8,d0:8,w:80,h:20,c:"#c7ccd2"}];
+const $=id=>document.getElementById(id);
+const sup=x=>{const e=Math.floor(Math.log10(x)),m=x/10**e;return (m>=9.995?"10":m.toFixed(1))+"&times;10<sup>"+(m>=9.995?e+1:e)+"</sup>"};
+const fmtN=f=>f>=1?f.toFixed(2)+" N":f>=0.001?(f*1000).toFixed(1)+" mN":(f*1e6).toFixed(1)+" &micro;N";
+let view="clip",lift=0,target=0,st={};
+const cv=$("cv"),ctx=cv.getContext("2d");
+function calc(){
+ const m=MAG[+$("mag").value],gap=+$("gap").value,mass=+$("mass").value/1000;
+ const fg=mass*g,fm=m.F0/(1+gap/m.d0)**4,r=Math.max(gap,0.5)/1000;
+ const M=fm*r*r/(G*mass);
+ st={m,gap,mass,fg,fm,M,wins:fm>fg};
+ $("gapV").textContent=gap.toFixed(1)+" mm";$("massV").textContent=(mass*1000).toFixed(1)+" g";
+ $("fg").innerHTML=fmtN(fg);$("fm").innerHTML=fmtN(fm);
+ $("win").textContent=st.wins?"The magnet wins: the clip jumps up.":"The Earth wins: the clip stays on the table.";
+ $("win").style.color=st.wins?"var(--acc)":"var(--ink)";
+ const t=M/1000;$("eq").innerHTML=t>=1?sup(t)+" t":sup(M)+" kg";
+ const cmp=[[3.65e5,"Empire State Buildings"],[1e5,"aircraft carriers"],[36,"loaded semi trucks"]].find(c=>t>=c[0]);
+ $("eqN").textContent=cmp?"That's about "+Math.round(t/cmp[0]).toLocaleString()+" "+cmp[1]+", squeezed into a point "+(r*1000).toFixed(1)+" mm away. The magnet does it with a few grams of ceramic or metal.":"A modest mass, because the magnet's pull here is tiny.";
+ target=st.wins?1:0;
+ $("tag").innerHTML=view=="clip"?"Clip's view: forces drawn to the <b>same scale</b>":"Earth's view: <b>6&times;10<sup>24</sup> kg</b> vs a "+(mass*1000).toFixed(1)+" g clip";
+}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
+function arrow(x,y,len,dir,col,lab){
+ const L=Math.max(Math.min(len,170),3);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dir*L);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x-8,y+dir*(L-10));ctx.lineTo(x+8,y+dir*(L-10));ctx.lineTo(x,y+dir*(L+4));ctx.fill();
+ ctx.font="500 12.5px 'Geist Mono',monospace";ctx.fillText(lab,x+14,y+dir*L*0.55+4);
+}
+function clipShape(x,y,s){ctx.strokeStyle="#d6dade";ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(x-18*s,y-5*s,36*s,10*s,5*s);ctx.stroke();ctx.beginPath();ctx.roundRect(x-12*s,y-3*s,26*s,6*s,3*s);ctx.stroke()}
+function draw(){
+ const W=cv.clientWidth,H=cv.clientHeight;lift+=(target-lift)*0.18;
+ ctx.clearRect(0,0,W,H);
+ if(view=="clip"){
+  const tableY=H*0.72,cx=W*0.42,m=st.m;
+  ctx.fillStyle="#24272b";ctx.fillRect(0,tableY,W,H-tableY);ctx.fillStyle="#3a3e43";ctx.fillRect(0,tableY,W,3);
+  const px=Math.min(6,90/Math.max(st.gap,1)),gapPx=Math.max(st.gap*px,0)+14,magY=tableY-12-gapPx-m.h;
+  const clipY=tableY-6-lift*(gapPx-2);
+  ctx.fillStyle=m.c;ctx.beginPath();ctx.roundRect(cx-m.w/2,magY,m.w,m.h,4);ctx.fill();
+  ctx.fillStyle="#ff4f00";ctx.fillRect(cx-m.w/2,magY+m.h-4,m.w,4);
+  ctx.strokeStyle="#55595f";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,magY);ctx.lineTo(cx,14);ctx.stroke();
+  clipShape(cx,clipY,1.4);
+  const sc=150/Math.max(st.fg,st.fm);
+  arrow(cx+70,clipY,st.fg*sc,1,"#6ea8ff","Earth "+fmtN(st.fg).replace("&micro;","µ"));
+  arrow(cx+150,clipY,st.fm*sc,-1,"#ff8a4d","Magnet "+fmtN(st.fm).replace("&micro;","µ"));
+ }else{
+  const R=Math.max(W,H)*1.4,ex=W/2,ey=H*0.62+R;
+  const gr=ctx.createRadialGradient(ex,ey-R*0.2,R*0.6,ex,ey,R);gr.addColorStop(0,"#1a4f7a");gr.addColorStop(1,"#0d2a44");
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(ex,ey,R,0,7);ctx.fill();ctx.strokeStyle="#6ea8ff";ctx.lineWidth=2;ctx.stroke();
+  const cy=H*0.62-6;ctx.fillStyle="#ff4f00";ctx.beginPath();ctx.arc(ex,cy,3,0,7);ctx.fill();
+  ctx.fillStyle="#d6dade";ctx.font="500 13px 'Geist Mono',monospace";ctx.textAlign="center";
+  ctx.fillText("the clip (the orange dot, not to scale)",ex,cy-22);
+  ctx.fillText("Earth: 6×10²⁴ kg, 6,371 km to its center",ex,H*0.86);
+  ctx.fillStyle="#9aa0a6";ctx.fillText("Huge mass × weak coupling ÷ far away = "+fmtN(st.fg).replace("&micro;","µ"),ex,H*0.86+20);
+  ctx.textAlign="start";
+ }
+ requestAnimationFrame(draw);
+}
+["mag","gap","mass"].forEach(i=>$(i).addEventListener("input",calc));
+$("vClip").onclick=()=>{view="clip";$("vClip").setAttribute("aria-pressed","true");$("vEarth").setAttribute("aria-pressed","false");calc()};
+$("vEarth").onclick=()=>{view="earth";$("vEarth").setAttribute("aria-pressed","true");$("vClip").setAttribute("aria-pressed","false");calc()};
+const ro=new ResizeObserver(size);ro.observe(cv);size();calc();
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)lift=target;
+draw();
+
+const LAD=[["Strong","1",1],["Electromagnetic","1/137",1/137],["Weak","~10⁻⁶",1e-6],["Gravity","~6×10⁻³⁹",5.9e-39]];
+$("lad").innerHTML=LAD.map(([n,l,v])=>{const w=Math.max(1.5,(39+Math.log10(v))/39*100);return `<div class="lrow${n=="Gravity"?" g":""}"><span>${n}</span><div class="lbar"><i style="width:${w}%"></i></div><b>${l}</b></div>`}).join("");
+function pair(){const m={e:me,p:mp,a:ma}[$("pr").value],q={e:1,p:1,a:2}[$("pr").value];$("ratio").innerHTML=sup(ke*(q*qe)**2/(G*m*m))}
+$("pr").addEventListener("change",pair);pair();
+$("mr").innerHTML=sup(mp/MP);$("ag").innerHTML=sup((mp/MP)**2);
+
+function tune(){
+ const L=10**+$("cut").value,c=3*0.94**2/(8*Math.PI**2)*L*L/(mh*mh),f=Math.max(c,1);
+ $("cutV").innerHTML=L>=1e18?"Planck scale, 1.2&times;10<sup>19</sup> GeV":L<1e6?(L/1e3).toPrecision(3)+" TeV":sup(L)+" GeV";
+ $("tune").innerHTML=f<=10?"none to speak of":"1 part in "+sup(f);
+ $("digs").textContent=f<=10?"0":Math.floor(Math.log10(f))+" digits";
+ $("b3").style.width=Math.max(0.6,100/f)+"%";
+}
+$("cut").addEventListener("input",tune);tune();
+
+const S=(id,t)=>`<a href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener" style="color:var(--acc)">${t}</a>`;
+const ANS=[
+ ["Supersymmetry","Every particle has a partner whose loop cancels the big corrections, so no fine-tuning is needed.","Under pressure: no partners seen in LHC data so far.",S("hep-ph/9709356","Martin (1997)")],
+ ["Large extra dimensions","Gravity leaks into hidden dimensions, so it only looks weak in our 3. The true gravity scale could be near the TeV.","Constrained: lab tests of gravity down to tens of micrometers and LHC searches find nothing yet.",S("hep-ph/9803315","Arkani-Hamed, Dimopoulos and Dvali (1998)")+"; test: "+S("2002.11761","Lee and colleagues (2020)")],
+ ["Warped extra dimension","A curved fifth dimension exponentially shrinks energy scales on our side of it.","Open: predicted new particles not yet found.",S("hep-ph/9905221","Randall and Sundrum (1999)")],
+ ["Relaxion","The Higgs mass rolled down during the early universe and stopped at a small value on its own.","Speculative: hard to test directly.",S("1504.07551","Graham, Kaplan and Rajendran (2015)")],
+ ["Multiverse selection","Many universes with many values; atoms and observers only form where the hierarchy is large.","Untestable for now; explains anything, predicts little.",S("hep-ph/9707380","Agrawal, Barr, Donoghue and Seckel (1997)")],
+ ["Naturalness is wrong","Small numbers just happen. Physics owes us no reason for this one.","Philosophically live; unsatisfying to many physicists.",S("1801.02176","Hossenfelder (2018)")]
+];
+$("ans").innerHTML=ANS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="st">${r[2]}</td><td class="st">${r[3]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
