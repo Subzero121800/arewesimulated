@@ -59,7 +59,7 @@ html{scroll-padding-top:112px;scroll-behavior:smooth}
 
 <header class="band" style="padding-bottom:12px"><div class="wrap">
 <h1>A fridge magnet beats the whole Earth. Or does it?</h1>
-<p class="lede">The classic line: a tiny magnet lifts a paperclip against the pull of an entire planet, so gravity must be absurdly weak. That's true, and it's also a question of perspective. Run the test, then read the forces from the paperclip's side instead of the Earth's.</p>
+<p class="lede">The classic line: a tiny magnet lifts a paperclip against the pull of an entire planet, so gravity must be absurdly weak. That's true, and it's also a question of perspective. Grab the magnet and run the test, then read the forces from the paperclip's side instead of the Earth's.</p>
 </div></header>
 
 <style>
@@ -68,20 +68,23 @@ html{scroll-padding-top:112px;scroll-behavior:smooth}
 .scope canvas{position:absolute;inset:0;width:100%;height:100%}
 .tag{position:absolute;left:14px;bottom:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6;pointer-events:none}
 .tag b{color:#ff8a4d;font-weight:500}
+.grip{position:absolute;width:84px;height:56px;margin:-28px 0 0 -42px;border-radius:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.grip.drag{cursor:grabbing}.grip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.scope canvas{cursor:pointer}
 .host{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
 .modes button{border:0;background:transparent}.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.ctl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px;font-weight:500}
 .ctl label span{color:var(--mut);font-weight:400;font-family:"Geist Mono",monospace;font-size:13px;white-space:nowrap}
-.ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}.ctl select{width:100%}
+.ctl input[type=range]{margin-inline:0;width:100%;accent-color:var(--acc);height:28px}.ctl select{width:100%}
 .read{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row b{font:500 14px "Geist Mono",monospace;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row b{flex:none;font:500 14px "Geist Mono",monospace;white-space:nowrap}
+.row[hidden]{display:none}
 .win{font-weight:600;font-size:17px}.note{font-size:13px;color:var(--mut);margin:0}
 @media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.scope{min-height:340px}}
 </style>
 <section class="band" id="clip" style="padding-top:8px"><div class="wrap">
 <div class="bench">
- <div class="scope"><canvas id="cv" aria-label="A paperclip on a table under a magnet, with force arrows"></canvas><div class="tag" id="tag"></div></div>
+ <div class="scope"><canvas id="cv" role="img" aria-label="A paperclip on a table under a magnet, with force arrows. Earth's view shows the clip above the planet."></canvas><div class="grip" id="grip" role="slider" tabindex="0" aria-orientation="vertical"></div><div class="tag" id="tag"></div></div>
  <div class="host">
   <div class="modes" role="group" aria-label="Point of view">
    <button id="vClip" aria-pressed="true">Clip's view</button><button id="vEarth" aria-pressed="false">Earth's view</button>
@@ -99,10 +102,12 @@ html{scroll-padding-top:112px;scroll-behavior:smooth}
    <div class="row">Whole Earth pulls the clip down<b id="fg"></b></div>
    <div class="row">Magnet pulls the clip up<b id="fm"></b></div>
    <div class="win" id="win"></div>
+   <div class="row" id="altRow" hidden><span id="altL"></span><b id="fa"></b></div>
    <div class="row">Mass you'd need at this gap to pull as hard by gravity<b id="eq"></b></div>
    <p class="note" id="eqN"></p>
   </div>
-  <p class="note">Simplified magnet model: pull falls off steeply with distance (about the fourth power of gap over magnet size). Real numbers vary with the clip's steel and shape.</p>
+  <p class="note">Drag the magnet in the scope, or tap where you want it; the dashed line marks the height where it starts to win. In Earth's view, drag the clip up: the planet's pull falls with the square of the distance to its center. With the scope focused, the arrow keys do the same.</p>
+  <p class="note">Simplified magnet model: pull falls off steeply with distance (about the fourth power of gap over magnet size). Real numbers vary with the clip's steel and shape. Heights: the space station orbits about 400 km up (<a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener" style="color:var(--acc)">NASA</a>); the Moon is 384,400 km from Earth's center on average (<a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener" style="color:var(--acc)">NASA</a>).</p>
  </div>
 </div>
 </div></section>
@@ -219,13 +224,17 @@ const MAG=[{n:"fridge",F0:0.06,d0:1.2,w:60,h:8,c:"#6b6f76"},{n:"ceramic",F0:1.2,
 const $=id=>document.getElementById(id);
 const sup=x=>{const e=Math.floor(Math.log10(x)),m=x/10**e;return (m>=9.995?"10":m.toFixed(1))+"&times;10<sup>"+(m>=9.995?e+1:e)+"</sup>"};
 const fmtN=f=>f>=1?f.toFixed(2)+" N":f>=0.001?(f*1000).toFixed(1)+" mN":(f*1e6).toFixed(1)+" &micro;N";
-let view="clip",lift=0,target=0,st={};
-const cv=$("cv"),ctx=cv.getContext("2d");
+let view="clip",lift=0,target=0,st={},alt=0,used=false,geo={},drag=null;
+const cv=$("cv"),ctx=cv.getContext("2d"),grip=$("grip"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const RE=6371,TMAX=5.7,MARKS=[[0,"table"],[400,"space station"],[378000,"Moon's distance"]];
+const hOf=t=>10**(t*TMAX)-1,tOf=h=>Math.log10(h+1)/TMAX,txt=s=>s.replace("&micro;","µ");
+const fmtKm=h=>h<1?"0 km":Number(h.toPrecision(3)).toLocaleString("en-US")+" km";
+const fmtPct=x=>(x>=99.95?"100":x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toPrecision(2))+"%";
 function calc(){
  const m=MAG[+$("mag").value],gap=+$("gap").value,mass=+$("mass").value/1000;
  const fg=mass*g,fm=m.F0/(1+gap/m.d0)**4,r=Math.max(gap,0.5)/1000;
- const M=fm*r*r/(G*mass);
- st={m,gap,mass,fg,fm,M,wins:fm>fg};
+ const M=fm*r*r/(G*mass),off=m.d0*((m.F0/fg)**0.25-1),h=hOf(alt),fa=fg*(RE/(RE+h))**2;
+ st={m,gap,mass,fg,fm,M,off,h,fa,wins:fm>fg};
  $("gapV").textContent=gap.toFixed(1)+" mm";$("massV").textContent=(mass*1000).toFixed(1)+" g";
  $("fg").innerHTML=fmtN(fg);$("fm").innerHTML=fmtN(fm);
  $("win").textContent=st.wins?"The magnet wins: the clip jumps up.":"The Earth wins: the clip stays on the table.";
@@ -234,49 +243,81 @@ function calc(){
  const cmp=[[3.65e5,"Empire State Buildings"],[1e5,"aircraft carriers"],[36,"loaded semi trucks"]].find(c=>t>=c[0]);
  $("eqN").textContent=cmp?"That's about "+Math.round(t/cmp[0]).toLocaleString()+" "+cmp[1]+", squeezed into a point "+(r*1000).toFixed(1)+" mm away. The magnet does it with a few grams of ceramic or metal.":"A modest mass, because the magnet's pull here is tiny.";
  target=st.wins?1:0;
- $("tag").innerHTML=view=="clip"?"Clip's view: forces drawn to the <b>same scale</b>":"Earth's view: <b>6&times;10<sup>24</sup> kg</b> vs a "+(mass*1000).toFixed(1)+" g clip";
+ const clip=view=="clip";
+ $("tag").innerHTML=clip?"Clip's view: forces drawn to the <b>same scale</b>":"Earth's view: <b>"+fmtKm(h)+"</b> up, height not to scale";
+ $("altRow").hidden=clip;$("fa").innerHTML=fmtN(fa)+" ("+fmtPct(fa/fg*100)+")";$("altL").textContent="Earth's pull on the clip at "+fmtKm(h)+" up";
+ grip.setAttribute("aria-label",clip?"Magnet height above the clip":"Clip altitude above the ground");
+ grip.setAttribute("aria-valuemin",0);grip.setAttribute("aria-valuemax",clip?40:100);grip.setAttribute("aria-valuenow",clip?gap:Math.round(alt*100));
+ grip.setAttribute("aria-valuetext",clip?gap.toFixed(1)+" mm gap, "+(st.wins?"the magnet wins":"the Earth wins"):fmtKm(h)+" up, Earth pulls "+txt(fmtN(fa)));
 }
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
 function arrow(x,y,len,dir,col,lab){
  const L=Math.max(Math.min(len,170),3);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;
  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dir*L);ctx.stroke();
  ctx.beginPath();ctx.moveTo(x-8,y+dir*(L-10));ctx.lineTo(x+8,y+dir*(L-10));ctx.lineTo(x,y+dir*(L+4));ctx.fill();
- ctx.font="500 12.5px 'Geist Mono',monospace";ctx.fillText(lab,x+14,y+dir*L*0.55+4);
+ ctx.font="500 12.5px 'Geist Mono',monospace";ctx.fillText(lab,x+14,y+dir*Math.max(L,24)*0.55+4);
 }
 function clipShape(x,y,s){ctx.strokeStyle="#d6dade";ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(x-18*s,y-5*s,36*s,10*s,5*s);ctx.stroke();ctx.beginPath();ctx.roundRect(x-12*s,y-3*s,26*s,6*s,3*s);ctx.stroke()}
 function draw(){
- const W=cv.clientWidth,H=cv.clientHeight;lift+=(target-lift)*0.18;
- ctx.clearRect(0,0,W,H);
+ const W=cv.clientWidth,H=cv.clientHeight;lift=RM?target:lift+(target-lift)*0.18;
+ ctx.clearRect(0,0,W,H);ctx.textAlign="start";let gx,gy;
  if(view=="clip"){
-  const tableY=H*0.72,cx=W*0.42,m=st.m;
+  const tableY=H*0.72,cx=Math.min(W*0.4,W-210),m=st.m,base=tableY-12,ppm=(base-56)/40;geo={base,ppm};
   ctx.fillStyle="#24272b";ctx.fillRect(0,tableY,W,H-tableY);ctx.fillStyle="#3a3e43";ctx.fillRect(0,tableY,W,3);
-  const px=Math.min(6,90/Math.max(st.gap,1)),gapPx=Math.max(st.gap*px,0)+14,magY=tableY-12-gapPx-m.h;
-  const clipY=tableY-6-lift*(gapPx-2);
+  if(st.off>0&&st.off<40){const y=base-st.off*ppm;ctx.setLineDash([5,5]);ctx.strokeStyle="#5fc287";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(10,y);ctx.lineTo(W-10,y);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle="#5fc287";ctx.font="500 12px 'Geist Mono',monospace";ctx.textAlign="end";ctx.fillText("lift-off line "+st.off.toFixed(1)+" mm",W-12,y-7);ctx.textAlign="start"}
+  const magB=base-st.gap*ppm,magY=magB-m.h,clipY=tableY-6-lift*st.gap*ppm;
+  ctx.strokeStyle="#55595f";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,magY);ctx.lineTo(cx,0);ctx.stroke();
   ctx.fillStyle=m.c;ctx.beginPath();ctx.roundRect(cx-m.w/2,magY,m.w,m.h,4);ctx.fill();
-  ctx.fillStyle="#ff4f00";ctx.fillRect(cx-m.w/2,magY+m.h-4,m.w,4);
-  ctx.strokeStyle="#55595f";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,magY);ctx.lineTo(cx,14);ctx.stroke();
+  ctx.fillStyle="#ff4f00";ctx.fillRect(cx-m.w/2,magB-4,m.w,4);
+  if(!used){ctx.fillStyle="#d6dade";ctx.font="500 12px 'Geist Mono',monospace";ctx.textAlign="end";ctx.fillText("↕ drag",cx-9,magY-12);ctx.textAlign="start"}
   clipShape(cx,clipY,1.4);
-  const sc=150/Math.max(st.fg,st.fm);
-  arrow(cx+70,clipY,st.fg*sc,1,"#6ea8ff","Earth "+fmtN(st.fg).replace("&micro;","µ"));
-  arrow(cx+150,clipY,st.fm*sc,-1,"#ff8a4d","Magnet "+fmtN(st.fm).replace("&micro;","µ"));
+  const sc=150/Math.max(st.fg,st.fm),axx=cx+78;
+  arrow(axx,clipY,st.fg*sc,1,"#6ea8ff","Earth "+txt(fmtN(st.fg)));
+  arrow(axx,clipY,st.fm*sc,-1,"#ff8a4d","Magnet "+txt(fmtN(st.fm)));
+  gx=cx;gy=magY+m.h/2;
  }else{
-  const R=Math.max(W,H)*1.4,ex=W/2,ey=H*0.62+R;
+  const gY=H*0.74,top=30,ax=Math.max(132,W*0.4),R=Math.max(W,H)*1.4,ex=W/2,ey=gY+R;geo={gY,top};
   const gr=ctx.createRadialGradient(ex,ey-R*0.2,R*0.6,ex,ey,R);gr.addColorStop(0,"#1a4f7a");gr.addColorStop(1,"#0d2a44");
   ctx.fillStyle=gr;ctx.beginPath();ctx.arc(ex,ey,R,0,7);ctx.fill();ctx.strokeStyle="#6ea8ff";ctx.lineWidth=2;ctx.stroke();
-  const cy=H*0.62-6;ctx.fillStyle="#ff4f00";ctx.beginPath();ctx.arc(ex,cy,3,0,7);ctx.fill();
-  ctx.fillStyle="#d6dade";ctx.font="500 13px 'Geist Mono',monospace";ctx.textAlign="center";
-  ctx.fillText("the clip (the orange dot, not to scale)",ex,cy-22);
-  ctx.fillText("Earth: 6×10²⁴ kg, 6,371 km to its center",ex,H*0.86);
-  ctx.fillStyle="#9aa0a6";ctx.fillText("Huge mass × weak coupling ÷ far away = "+fmtN(st.fg).replace("&micro;","µ"),ex,H*0.86+20);
+  ctx.strokeStyle="#3a3e43";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,gY);ctx.lineTo(ax,top);ctx.stroke();
+  ctx.textAlign="end";
+  for(const [h,n] of MARKS){const y=gY-tOf(h)*(gY-top);ctx.strokeStyle="#6b6f76";ctx.beginPath();ctx.moveTo(ax-7,y);ctx.lineTo(ax,y);ctx.stroke();
+   ctx.fillStyle="#d6dade";ctx.font="500 12px 'Geist Mono',monospace";ctx.fillText(n,ax-12,y+(h?0:14));
+   if(h){ctx.fillStyle="#9aa0a6";ctx.font="11.5px 'Geist Mono',monospace";ctx.fillText(fmtKm(h),ax-12,y+14)}}
   ctx.textAlign="start";
+  const cy=gY-alt*(gY-top)-4;
+  arrow(ax,cy,Math.max(6,96*st.fa/st.fg),1,"#6ea8ff","");
+  ctx.fillStyle="#ff4f00";ctx.beginPath();ctx.arc(ax,cy,6,0,7);ctx.fill();ctx.strokeStyle="#0b0c0e";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#d6dade";ctx.font="500 12.5px 'Geist Mono',monospace";
+  ctx.fillText(used?fmtKm(st.h)+" up":"↕ drag the clip up",ax+16,cy-4);
+  ctx.fillStyle="#6ea8ff";ctx.fillText("Earth pulls "+txt(fmtN(st.fa)),ax+16,cy+13);
+  gx=ax;gy=cy;
  }
+ if(gx!==geo.gx||gy!==geo.gyy){grip.style.left=gx+"px";grip.style.top=gy+"px"}geo.gx=gx;geo.gyy=gy;
  requestAnimationFrame(draw);
 }
+function setFromY(clientY,o){
+ const py=clientY-cv.getBoundingClientRect().top+o;used=true;
+ if(view=="clip")$("gap").value=Math.round(Math.min(40,Math.max(0,(geo.base-py)/geo.ppm))*2)/2;
+ else alt=Math.min(1,Math.max(0,(geo.gY-py)/(geo.gY-geo.top)));
+ calc();
+}
+grip.addEventListener("pointerdown",e=>{grip.setPointerCapture(e.pointerId);const py=e.clientY-cv.getBoundingClientRect().top;
+ drag={o:(view=="clip"?geo.base-st.gap*geo.ppm:geo.gY-alt*(geo.gY-geo.top))-py};used=true;grip.classList.add("drag")});
+grip.addEventListener("pointermove",e=>{if(drag)setFromY(e.clientY,drag.o)});
+["pointerup","pointercancel"].forEach(t=>grip.addEventListener(t,()=>{drag=null;grip.classList.remove("drag")}));
+grip.addEventListener("keydown",e=>{const k=e.key,d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[k];
+ if(!d&&k!="Home"&&k!="End")return;e.preventDefault();used=true;
+ if(view=="clip"){const s=$("gap");s.value=k=="Home"?0:k=="End"?40:+s.value+d*0.5}
+ else alt=k=="Home"?0:k=="End"?1:Math.min(1,Math.max(0,alt+d*0.02));
+ calc()});
+cv.addEventListener("click",e=>setFromY(e.clientY,view=="clip"?st.m.h/2:4));
 ["mag","gap","mass"].forEach(i=>$(i).addEventListener("input",calc));
-$("vClip").onclick=()=>{view="clip";$("vClip").setAttribute("aria-pressed","true");$("vEarth").setAttribute("aria-pressed","false");calc()};
-$("vEarth").onclick=()=>{view="earth";$("vEarth").setAttribute("aria-pressed","true");$("vClip").setAttribute("aria-pressed","false");calc()};
+const setView=v=>{view=v;$("vClip").setAttribute("aria-pressed",v=="clip");$("vEarth").setAttribute("aria-pressed",v=="earth");calc()};
+$("vClip").onclick=()=>setView("clip");$("vEarth").onclick=()=>setView("earth");
 const ro=new ResizeObserver(size);ro.observe(cv);size();calc();
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)lift=target;
+if(RM)lift=target;
 draw();
 
 const LAD=[["Strong","1",1],["Electromagnetic","1/137",1/137],["Weak","~10⁻⁶",1e-6],["Gravity","~6×10⁻³⁹",5.9e-39]];
