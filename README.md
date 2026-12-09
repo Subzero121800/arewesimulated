@@ -80,6 +80,7 @@ Any static host works: serve the contents of `site/`.
 ```
 site/
   index.html          the whole app: HTML, CSS and JavaScript in one file
+  gravity/, fibonacci/, ...   one folder per topic page, each a single HTML file
   guide/              Guide & FAQ
   disclaimer/         Disclaimer & privacy
   404.html            "This page was never rendered."
@@ -87,8 +88,13 @@ site/
   favicon.svg, favicon.ico, apple-touch-icon.png
   robots.txt, sitemap.xml
 docs/                 images for this README and for sharing
+tools/build.py        stamps the shared menu, footer, evidence ledger and sitemap into the pages
 netlify.toml          publish folder and security headers
 ```
+
+The pages are served exactly as they sit in `site/`; nothing is built on deploy. `tools/build.py` is an optional
+helper (plain Python 3, no dependencies) that keeps the menu, footer, ledger rows and `sitemap.xml` identical
+across pages. Run `python3 tools/build.py` after adding a page to its list.
 
 ## Sources
 
