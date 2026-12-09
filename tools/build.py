@@ -39,6 +39,7 @@ PAGES = {
     "/glitches/": dict(label="Glitch reports", prio="0.8",
         sub=[("memory", "Memory test"), ("odds", "Coincidence odds"), ("reports", "The reports"), ("verdict", "Verdict")],
         ledger=("Glitch reports", 1, "Memory and chance already explain the reports, in a real world or a simulated one.")),
+    "/game/": dict(label="Bench Shift (game)", prio="0.8"),
     "/guide/": dict(label="Guide & FAQ", prio="0.8"),
     "/disclaimer/": dict(label="Disclaimer & privacy", prio="0.3"),
 }
@@ -51,6 +52,7 @@ MENU = [
     ("Arguments", [("/#drake", "Drake Equation"), ("/#fermi", "Fermi Paradox"), ("/#bostrom", "Bostrom's argument")]),
     ("Myths", ["/glitches/"]),
     ("/#verdict", "Verdict"),
+    ("/game/", "Play"),
     ("About", ["/guide/", "/disclaimer/"]),
 ]
 

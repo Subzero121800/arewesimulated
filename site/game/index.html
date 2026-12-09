@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Shift · Are We Simulated?</title>
+<meta name="description" content="A ten-minute browser game that runs every test on the site as a series of lab stations: lift a paperclip with a magnet, grow a sunflower, read a moving light clock, repair a Hamming code, take a false-memory test, set your prior, then file your evidence ledger and get a score.">
+<link rel="canonical" href="https://arewesimulated.com/game/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141517">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Are We Simulated?">
+<meta property="og:title" content="Bench Shift · Are We Simulated?"><meta property="og:description" content="A ten-minute browser game that runs every test on the site as a series of lab stations: lift a paperclip with a magnet, grow a sunflower, read a moving light clock, repair a Hamming code, take a false-memory test, set your prior, then file your evidence ledger and get a score.">
+<meta property="og:url" content="https://arewesimulated.com/game/"><meta property="og:image" content="https://arewesimulated.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arewesimulated.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#5fc287);--no:light-dark(#a3271b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.15;font-weight:600;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mut);max-width:68ch;margin:0}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!--HDR-->
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr *{box-sizing:border-box}
+.hdr-row{padding:0 max(5vw,16px)}.hdr-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2px}
+.hdr a,.hdr button{display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--mut);font:inherit;font-size:14.5px}
+.hdr a:hover,.hdr button:hover{color:var(--ink)}.hdr a:focus-visible,.hdr button:focus-visible{color:var(--ink);outline:2px solid var(--acc);outline-offset:-3px}
+.hdr .brand{flex:none;gap:8px;min-height:52px;margin-right:auto;padding-right:14px;font-size:16px;font-weight:600;color:var(--ink)}
+.hdr .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.hdr .site{display:flex;align-items:center;gap:2px}.hdr .grp{position:relative}
+.hdr .top{gap:7px;min-height:52px;padding:0 11px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.hdr .top.cur{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}.hdr .grp.open>.top{color:var(--ink)}
+.hdr button.top::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);opacity:.7}
+.hdr .pop{display:none;position:absolute;top:100%;left:0;min-width:210px;padding:6px;background:var(--pan);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 16px 30px -18px #000}
+.hdr .grp.r .pop{left:auto;right:0}.hdr .grp.open .pop{display:block}
+.hdr .pop a{min-height:40px;padding:0 12px;border-radius:8px;color:var(--ink)}.hdr .pop a:hover{background:var(--bg)}
+.hdr .pop a[aria-current]{color:var(--acc);font-weight:500}
+.hdr .burger{display:none}
+.hdr .sub{border-top:1px solid var(--line)}.hdr .sub .hdr-in{overflow-x:auto;scrollbar-width:none}
+.hdr .sub span{flex:none;margin-right:10px;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr .sub a{flex:none;min-height:44px;padding:0 10px;font-size:13.5px}.hdr .sub a.on{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+@media(hover:hover) and (min-width:981px){.hdr .grp:hover .pop{display:block}.hdr .grp:hover>.top{color:var(--ink)}}
+@media(max-width:980px){
+.hdr .burger{display:flex;gap:9px;min-height:52px;padding:0 4px 0 12px;background:none;border:0;border-radius:0;cursor:pointer;color:var(--ink);font-weight:500}
+.hdr .burger i{width:18px;height:12px;border-top:2px solid;border-bottom:2px solid;position:relative}.hdr .burger i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid}
+.hdr .site{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 110px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,16px) 22px;background:var(--pan);border-bottom:1px solid var(--line);box-shadow:0 22px 30px -22px #000}
+.hdr.open .site{display:flex}
+.hdr .grp>.top{pointer-events:none;min-height:0;padding:16px 0 4px;border:0;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr button.top::after{display:none}
+.hdr .pop{display:block;position:static;min-width:0;padding:0;background:none;border:0;box-shadow:none}
+.hdr .pop a,.hdr a.top{min-height:44px;padding:0;border:0;font-size:16px;font-weight:400;color:var(--ink);white-space:normal}
+.hdr a.top{margin-top:10px;border-top:1px solid var(--line);border-radius:0}
+}
+@media(max-width:680px){.hdr .sub span{display:none}}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+</style>
+<div class="hdr">
+<div class="hdr-row"><div class="hdr-in"><a class="brand" href="/" aria-label="Are We Simulated? home"><i></i><span>Are We Simulated?</span></a><button class="burger" aria-expanded="false" aria-controls="site-menu"><i></i>Menu</button><nav class="site" id="site-menu" aria-label="Site"><div class="grp"><button class="top" aria-expanded="false">The Bench</button><div class="pop"><a href="/">Test bench</a><a href="/#detectors">Detectors</a><a href="/#bench-sec">Mystery mode</a></div></div><div class="grp"><button class="top" aria-expanded="false">Physics</button><div class="pop"><a href="/gravity/">Gravity</a><a href="/light-speed/">Light speed</a><a href="/holographic-limit/">Holographic limit</a><a href="/compute-budget/">Compute budget</a><a href="/error-codes/">Error codes</a></div></div><div class="grp"><button class="top" aria-expanded="false">Life and math</button><div class="pop"><a href="/fibonacci/">Fibonacci</a></div></div><div class="grp"><button class="top" aria-expanded="false">Arguments</button><div class="pop"><a href="/#drake">Drake Equation</a><a href="/#fermi">Fermi Paradox</a><a href="/#bostrom">Bostrom's argument</a></div></div><div class="grp"><button class="top" aria-expanded="false">Myths</button><div class="pop"><a href="/glitches/">Glitch reports</a></div></div><a class="top" href="/#verdict">Verdict</a><a class="top" href="/game/">Play</a><div class="grp r"><button class="top" aria-expanded="false">About</button><div class="pop"><a href="/guide/">Guide &amp; FAQ</a><a href="/disclaimer/">Disclaimer &amp; privacy</a></div></div></nav></div></div>
+</div>
+<script>{const h=document.querySelector('.hdr'),G=[...h.querySelectorAll('.grp')],bg=h.querySelector('.burger');
+const shut=x=>G.forEach(g=>{if(g!==x){g.classList.remove('open');g.firstElementChild.setAttribute('aria-expanded','false')}});
+const all=()=>{shut();h.classList.remove('open');bg.setAttribute('aria-expanded','false')};
+G.forEach(g=>g.firstElementChild.addEventListener('click',()=>{shut(g);g.firstElementChild.setAttribute('aria-expanded',g.classList.toggle('open'))}));
+bg.addEventListener('click',()=>bg.setAttribute('aria-expanded',h.classList.toggle('open')));
+addEventListener('click',e=>{if(!h.contains(e.target)||e.target.closest('.site a'))all()});
+addEventListener('keydown',e=>{if(e.key=='Escape'){all();if(h.contains(document.activeElement))document.activeElement.blur()}});}</script>
+<!--/HDR-->
+
+<header class="band" style="padding-bottom:10px"><div class="wrap">
+<h1>Bench Shift: run every test on the site in ten minutes</h1>
+<p class="lede">Ten stations, one per test. Each one scores how well you read the instrument, not whether we're simulated. At the end you file your evidence ledger and see what all that work actually proves.</p>
+</div></header>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.scope{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;border-radius:14px;background:#0b0c0e;border:1px solid #000;box-shadow:inset 0 0 0 6px #1c1e21,0 10px 30px -18px #000;overflow:hidden}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.scope .tag{position:absolute;left:14px;top:12px;font:12.5px/1.3 "Geist Mono",monospace;color:#9aa0a6}
+.scope .tag b{color:#ff8a4d;font-weight:500}
+.ctrls{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;display:grid;gap:12px}
+.ctrls p{margin:0;max-width:70ch}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.ctl label span{color:var(--mut);font:400 13px "Geist Mono",monospace;white-space:nowrap}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.bits{display:flex;flex-wrap:wrap;gap:8px}.bits button{width:52px;font:500 18px "Geist Mono",monospace}
+.bits small{display:block;font-size:11px;color:var(--mut)}
+.res{border-left:3px solid var(--acc);padding:8px 12px;background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.res b{font-family:"Geist Mono",monospace}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;position:sticky;top:76px}
+.score{font:500 clamp(30px,4vw,40px) "Geist Mono",monospace;line-height:1}
+.st{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px}
+.st li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14.5px;padding:6px 8px;border-radius:8px}
+.st li.on{background:var(--bg);font-weight:600}
+.st li i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);display:block}
+.st li.done i{background:var(--ok);border-color:var(--ok)}.st li.on i{border-color:var(--acc)}
+.st li b{font:500 13px "Geist Mono",monospace;color:var(--mut)}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap game">
+ <div>
+  <div class="scope"><canvas id="cv" role="img" aria-label="Station instrument"></canvas><div class="tag" id="tag"></div></div>
+  <div class="ctrls" id="ctrls" aria-live="polite"></div>
+ </div>
+ <aside class="card" aria-label="Shift card">
+  <div style="color:var(--mut);font-size:14px">Shift score</div>
+  <div class="score"><span id="sc">0</span><span style="font-size:.5em;color:var(--mut)"> / 100</span></div>
+  <ol class="st" id="list"></ol>
+  <button id="restart" style="margin-top:12px;width:100%">Restart shift</button>
+ </aside>
+</div></main>
+
+<style>
+.led{width:100%;border-collapse:collapse;font-size:15px;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.led th,.led td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.led th{font-size:13.5px;color:var(--mut);font-weight:600}.led td.n{text-align:right;font-family:"Geist Mono",monospace;white-space:nowrap}
+.led a{color:var(--acc)}
+</style>
+<section class="band" id="ledger" hidden><div class="wrap">
+<h2>Your evidence ledger</h2>
+<p class="lede" id="ledLede"></p>
+<div style="overflow-x:auto;margin-top:12px"><table class="led"><thead><tr><th>Station</th><th>What you found</th><th>Likelihood ratio</th></tr></thead><tbody id="ledRows"></tbody></table></div>
+<p id="post" style="font-size:18px;margin:16px 0 8px"></p>
+<div class="opts"><button id="copy">Copy my result</button><a href="/#verdict" style="color:var(--acc);align-self:center">Open the full verdict on the main bench</a></div>
+<p class="lede" id="copied" style="margin-top:8px"></p>
+</div></section>
+
+<!--FOOT-->
+<footer class="ft"><div class="ft-in">
+<a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+<span>If the bench made you think, a coffee keeps it running.</span>
+<span>&copy; ResilientMind AI LLC 2026 | Joseph C McGinty Jr &middot; <a href="/">test bench</a> &middot; <a href="/guide/">guide &amp; FAQ</a> &middot; <a href="/disclaimer/">disclaimer &amp; privacy</a> &middot; a thought experiment, not a physics result</span>
+</div></footer>
+<style>.ft{border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px;text-align:center}.ft-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ft span{color:var(--mut);font-size:14px}.ft a{color:var(--mut)}.ft a.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.ft a.coffee:hover{filter:brightness(1.08)}.ft a.coffee:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
+<!--/FOOT-->
+<script>
+{
+const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d"),C=$("ctrls");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const PHI=(1+Math.sqrt(5))/2,GA=360/PHI/PHI;
+let cur=0,score=0,res=[],draw=()=>{},prior=0.33;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(size).observe(cv);size();
+(function loop(){const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);draw(W,H);requestAnimationFrame(loop)})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function txt(t,x,y,col="#d6dade",al="center",f){ctx.fillStyle=col;ctx.font=f||(cv.clientWidth<430?"500 11.5px 'Geist Mono',monospace":"500 13px 'Geist Mono',monospace");ctx.textAlign=al;ctx.fillText(t,x,y)}
+function finish(pts,found,note,link){
+ pts=Math.max(0,Math.min(10,Math.round(pts)));score+=pts;res[cur]={pts,found,link};$("sc").textContent=score;
+ C.querySelectorAll("button,input,select").forEach(b=>b.disabled=true);
+ const d=document.createElement("div");d.className="res";d.innerHTML=`<b>+${pts}</b> &nbsp;${note}`;C.append(d);
+ const n=document.createElement("button");n.className="go";n.textContent=cur<S.length-1?"Next station":"File the ledger";n.onclick=()=>{cur++;cur<S.length?start():end()};C.append(n);n.focus();list();
+}
+const tag=h=>$("tag").innerHTML=h;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+const S=[
+{n:"Bench detectors",link:"/#detectors",go(){
+ const hosts=[["Base reality",0,0],["Lattice host",1,0],["Lazy host",0,1]],h=rnd(hosts),pts=[];
+ for(let i=0;i<70;i++){let a=Math.random()*6.283;if(h[1]&&Math.random()<.7)a=Math.round(a/1.5708)*1.5708;pts.push({x:Math.random(),y:Math.random(),a,c:Math.random()})}
+ let t=0;draw=(W,H)=>{t+=reduce?0:1;const ox=W*.5,oy=H*.55;
+  ctx.strokeStyle="#55595f";ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(ox,oy,H*.28,0,7);ctx.stroke();ctx.setLineDash([]);
+  for(const p of pts){const x=(p.x*W+Math.cos(p.a)*t*.4)%W,y=(p.y*H+Math.sin(p.a)*t*.4)%H,X=x<0?x+W:x,Y=y<0?y+H:y;
+   const far=Math.hypot(X-ox,Y-oy)>H*.28;let col="#d6dade";if(h[2]&&far&&Math.floor(t/40+p.c*3)%3==0)col="#ff8a4d";ctx.fillStyle=col;ctx.fillRect(X,Y,3,3)}
+  txt("observer bubble",ox,oy+H*.28+18,"#9aa0a6")};
+ tag("Mystery universe: <b>watch the particles</b>. Orange flicker = clocks out of sync where nobody looks.");
+ C.innerHTML=`<p>One of three hosts built this universe. Particles locked to straight up, down, left and right mean a grid. Orange flicker outside the bubble means lazy rendering. Neither means you can't tell.</p><div class="opts">${hosts.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</div>`;
+ C.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=hosts[+b.dataset.i]==h;
+  finish(ok?10:2,ok?"Read the host correctly: "+h[0]:"Guessed "+hosts[+b.dataset.i][0]+", was "+h[0],(ok?"Correct. ":"Not this time. It was "+h[0]+". ")+"In our own universe, cosmic-ray directions and clock tests show no grid and no lag so far.")})}},
+
+{n:"Gravity",link:"/gravity/",go(){
+ const MAG=[["Fridge magnet",.06,1.2],["Ceramic disc",1.2,5],["Neodymium 10 mm",2.5,3.2]],m=.001,fg=m*9.81;
+ C.innerHTML=`<p>Lift a 1 g paperclip off the table, but with the smallest margin you can: the magnet's pull should beat the Earth's by less than 2&times;. Precision beats brute force.</p>
+ <div class="ctl"><label for="gm">Magnet</label><select id="gm">${MAG.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></div>
+ <div class="ctl"><label for="gg">Gap <span id="ggv"></span></label><input id="gg" type="range" min="0" max="30" step="0.1" value="10"></div>
+ <button class="go" id="gl">Lift</button>`;
+ const f=()=>{const M=MAG[+$("gm").value],g=+$("gg").value;$("ggv").textContent=g.toFixed(1)+" mm";return M[1]/(1+g/M[2])**4};
+ $("gm").oninput=$("gg").oninput=f;f();let lift=0,won=false;
+ draw=(W,H)=>{const fm=f(),ty=H*.75,cx=W*.4;lift+=((won?1:0)-lift)*.15;
+  ctx.fillStyle="#24272b";ctx.fillRect(0,ty,W,H-ty);ctx.fillStyle="#6b6f76";ctx.fillRect(cx-35,ty-90,70,18);ctx.fillStyle="#ff4f00";ctx.fillRect(cx-35,ty-76,70,4);
+  const cy=ty-6-lift*62;ctx.strokeStyle="#d6dade";ctx.lineWidth=2.2;ctx.beginPath();ctx.roundRect(cx-22,cy-6,44,12,6);ctx.stroke();
+  const sc=(ty-80)/Math.max(fg,fm),bx=W*.72;ctx.fillStyle="#6ea8ff";ctx.fillRect(bx,ty-fg*sc,12,fg*sc);ctx.fillStyle="#ff8a4d";ctx.fillRect(bx+26,ty-Math.max(2,fm*sc),12,Math.max(2,fm*sc));
+  txt("Earth "+(fg*1000).toFixed(1)+" mN",W-16,52,"#6ea8ff","end");txt("Magnet "+(fm*1000).toFixed(1)+" mN",W-16,70,"#ff8a4d","end");
+  txt(W<430?"Whole planet's pull on the clip: 0.01 N":"The whole planet pulls this clip with about 0.01 N",W/2,H-14,"#9aa0a6")};
+ tag("Station 2: <b>beat the whole Earth</b>, barely");
+ $("gl").onclick=()=>{const r=f()/fg;won=r>1;const pts=r<=1?0:r<2?10:r<4?7:r<10?4:2;
+  finish(pts,won?`Lifted at ${r.toFixed(2)}× the clip's weight`:"Clip stayed down",won?`Lifted with ${r.toFixed(2)}× the Earth's pull. The magnet never fights the planet, only one gram's worth of it. The table was already doing the same thing.`:"The Earth won. Close the gap or pick a stronger magnet next shift.")}}},
+
+{n:"Fibonacci",link:"/fibonacci/",go(){
+ C.innerHTML=`<p>Set the turn between seeds so the head packs as evenly as possible. Real sunflowers hit it to a fraction of a degree.</p>
+ <div class="ctl"><label for="fa">Turn <span id="fav"></span></label><input id="fa" type="range" min="130" max="145" step="0.01" value="140"></div><button class="go" id="fl">Grow it</button>`;
+ const pack=a=>{const p=[];for(let n=0;n<260;n++){const t=n*a*Math.PI/180,r=Math.sqrt(n);p.push([r*Math.cos(t),r*Math.sin(t)])}let s=0,c=0;for(let i=130;i<260;i+=5){let m=1e9;for(let j=0;j<260;j++)if(j!=i){const d=(p[i][0]-p[j][0])**2+(p[i][1]-p[j][1])**2;if(d<m)m=d}s+=Math.sqrt(m);c++}return Math.min(1,s/c/1.69)};
+ $("fa").oninput=()=>$("fav").textContent=(+$("fa").value).toFixed(2)+"°";$("fa").oninput();
+ draw=(W,H)=>{const a=+$("fa").value*Math.PI/180,N=500,R=Math.min(W,H)*.44,k=R/Math.sqrt(N);
+  for(let n=0;n<N;n++){const r=k*Math.sqrt(n),t=n*a;ctx.fillStyle=`hsl(${28+n/N*14} 70% ${62-n/N*28}%)`;ctx.beginPath();ctx.arc(W/2+r*Math.cos(t),H/2+r*Math.sin(t),Math.max(1.5,k*.42),0,7);ctx.fill()}};
+ tag("Station 3: <b>grow a sunflower</b>");
+ $("fl").onclick=()=>{const a=+$("fa").value,p=pack(a),off=Math.abs(a-GA);
+  finish(p*10,`Packing ${(p*100).toFixed(0)}% at ${a.toFixed(2)}°`,`Packing ${(p*100).toFixed(0)}%. The golden angle is ${GA.toFixed(3)}°; you were ${off.toFixed(2)}° off. Droplets in a dish find it with no code at all, which is why this can't count as evidence either way.`)}}},
+
+{n:"Light speed",link:"/light-speed/",go(){
+ const V=[[.6,8],[.8,6],[.866,5]],v=rnd(V);let t=0;
+ draw=(W,H)=>{t+=reduce?0:.02;const y1=H*.32,y2=H*.72;
+  [[y1,1,"your clock"],[y2,1/((10/v[1])),"ship clock at "+v[0]+"c"]].forEach(([y,rate,l],i)=>{const ph=(t*rate)%1,x=W*.18+(i?((t*40)%(W*.6)):0);
+   ctx.strokeStyle="#55595f";ctx.strokeRect(x-14,y-46,28,92);const py=y-40+80*Math.abs(1-2*ph);ctx.fillStyle="#ffd15c";ctx.beginPath();ctx.arc(x,py,4,0,7);ctx.fill();txt(l,x+30,y+4,"#9aa0a6","start")})};
+ tag("Station 4: <b>light clock</b> on a moving ship");
+ C.innerHTML=`<p>A light clock flies past at ${v[0]}c. While your clock ticks 10 times, how many ticks do you see on the ship's clock?</p><div class="opts">${[10,8,6,5].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`;
+ C.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.n==v[1];
+  finish(ok?10:3,ok?"Read time dilation correctly":"Missed time dilation",(ok?"Right: ":"It's "+v[1]+": ")+`at ${v[0]}c, moving clocks run slow by a factor of ${(10/v[1]).toFixed(2)}. A host with a fixed update rate would show it too, which is why c alone can't settle the question.`)})}},
+
+{n:"Holographic limit",link:"/holographic-limit/",go(){
+ const O=[["Hard drive","about 10^14 bits of a 10^68-bit cap"],["Human brain","about 10^14 of a 10^68-bit cap"],["Black hole","exactly at its cap"],["Observable universe","about 10^90 of a 10^122-bit cap"]];
+ draw=(W,H)=>{const fills=[-54,-54,0,-32];O.forEach((o,i)=>{const y=H*.26+i*H*.18,w=W*.5;ctx.fillStyle="#24272b";ctx.fillRect(W*.38,y,w,18);
+  ctx.fillStyle=i==2?"#ff8a4d":"#d6dade";ctx.fillRect(W*.38,y,Math.max(3,w*(1+fills[i]/60)),18);W<520?txt(o[0],W*.38,y-6,"#d6dade","start"):txt(o[0],W*.36,y+14,"#d6dade","end")})};
+ tag("Station 5: <b>storage caps</b>, bar = log of how full it is");
+ C.innerHTML=`<p>Every region of space has a maximum number of bits it can hold, set by its surface area. Which object is filled right up to that cap?</p><div class="opts">${O.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join("")}</div>`;
+ C.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=b.dataset.i=="2";
+  finish(ok?10:3,ok?"Spotted the black hole at its cap":"Missed the full one",(ok?"Right. ":"It's the black hole. ")+"Everything else is nearly empty by this measure. A storage cap that looks like a disk quota is suggestive, but plain physics predicts it too.")})}},
+
+{n:"Compute budget",link:"/compute-budget/",go(){
+ draw=(W,H)=>{const bars=[["Every particle since the Big Bang",120],["Every human mind in history",36]];bars.forEach((b,i)=>{const y=H*.4+i*H*.27;ctx.fillStyle=i?"#ff8a4d":"#d6dade";ctx.fillRect(W*.1,y,W*.8*b[1]/120,22);W<520?(txt(b[0],W*.1,y-24,"#d6dade","start"),txt("~10^"+b[1]+" operations",W*.1,y-8,"#9aa0a6","start")):txt(b[0]+": ~10^"+b[1]+" operations",W*.1,y-8,"#d6dade","start")})};
+ tag("Station 6: <b>the host's bill</b>");
+ C.innerHTML=`<p>Running every particle since the Big Bang takes about 10<sup>120</sup> operations (Lloyd's estimate). Running only the minds in it, at the high end of Bostrom's estimate, about 10<sup>36</sup>. How many times cheaper is "minds only"?</p><div class="opts">${[10,40,84,120].map(n=>`<button data-n="${n}">10<sup>${n}</sup></button>`).join("")}</div>`;
+ C.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const ok=b.dataset.n=="84";
+  finish(ok?10:3,ok?"Sized the shortcut: 10^84":"Missed the size of the shortcut",(ok?"Right: ":"It's 10^84: ")+"subtract the exponents: 120 &minus; 36. That's why most simulation arguments assume a host renders minds, not particles. It also means the cheap host would cut corners we could look for.")})}},
+
+{n:"Error codes",link:"/error-codes/",go(){
+ const d=[0,0,0,0].map(()=>Math.random()<.5?1:0),w=[0,0,d[0],0,d[1],d[2],d[3]];
+ w[0]=w[2]^w[4]^w[6];w[1]=w[2]^w[5]^w[6];w[3]=w[4]^w[5]^w[6];const flip=Math.floor(Math.random()*7);w[flip]^=1;
+ draw=(W,H)=>{const s=Math.min(W/9,64);w.forEach((b,i)=>{const x=W/2+(i-3)*s*1.1;ctx.strokeStyle=[0,1,3].includes(i)?"#ff8a4d":"#55595f";ctx.lineWidth=2;ctx.strokeRect(x-s/2,H*.4-s/2,s,s);txt(b,x,H*.4+8,"#d6dade","center","500 26px 'Geist Mono',monospace");txt(i+1,x,H*.4+s/2+18,"#9aa0a6")});txt("orange = parity bits at positions 1, 2, 4",W/2,H*.82,"#9aa0a6")};
+ tag("Station 7: <b>Hamming(7,4)</b>, one bit was hit by noise");
+ C.innerHTML=`<p>Each parity bit checks positions that share a binary digit with it: bit 1 checks 1,3,5,7; bit 2 checks 2,3,6,7; bit 4 checks 4,5,6,7. Add up which checks fail and you get the broken position. Click it.</p><div class="bits">${w.map((b,i)=>`<button data-i="${i}">${i+1}</button>`).join("")}</div>`;
+ C.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i==flip;
+  finish(ok?10:2,ok?"Found and repaired the flipped bit":"Missed the flipped bit",(ok?"Repaired. ":`It was position ${flip+1}. `)+"Codes like this do appear in physics: holographic models of spacetime behave like quantum error-correcting codes. Math that works isn't proof of an engineer, though.")})}},
+
+{n:"Glitch report",link:"/glitches/",go(){
+ const words=["bed","rest","awake","tired","dream","snooze","blanket","doze","slumber","nap","yawn","drowsy"];let t0=performance.now(),shown=true;
+ draw=(W,H)=>{const t=(performance.now()-t0)/1000;if(shown&&t<8){txt(words[Math.min(words.length-1,Math.floor(t/0.65))],W/2,H/2,"#d6dade","center","600 38px Geist,sans-serif");txt("memorize the list",W/2,H*.82,"#9aa0a6")}
+  else{if(shown){shown=false;ask()}txt("Was the word below on the list?",W/2,H*.4,"#9aa0a6");txt("sleep",W/2,H*.58,"#ff8a4d","center","600 38px Geist,sans-serif")}};
+ tag("Station 8: <b>memory test</b>, watch the words");
+ C.innerHTML=`<p>Twelve words will flash by. Then you'll be asked about one.</p>`;
+ function ask(){C.innerHTML=`<p>Was <b>sleep</b> on the list?</p><div class="opts"><button data-a="1">Yes, I saw it</button><button data-a="0">No</button></div>`;
+  C.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const yes=b.dataset.a=="1";
+   finish(yes?6:10,yes?"Had a 'glitch': remembered a word never shown":"Resisted the lure word",(yes?"It wasn't there. That's not a glitch, it's how memory works: the brain fills in the theme. ":"Correct, it wasn't there. Most people say yes. ")+"This is the Deese-Roediger-McDermott effect, and it explains a lot of Mandela-effect reports.")})}}},
+
+{n:"Drake and Fermi",link:"/#drake",go(){
+ const F=[["Stars formed per year",1,10,1.5],["Share with planets",.1,1,.9],["Habitable planets each",.1,2,.5],["Share that get life",.001,1,.1],["Share that get minds",.001,1,.1],["Share that signal",.01,1,.2],["Years they signal",100,1e6,1e4]];
+ C.innerHTML=`<p>Set the Drake Equation to values you'd defend. We hear nobody. Does your galaxy agree?</p>${F.map((f,i)=>`<div class="ctl"><label for="d${i}">${f[0]} <span id="dv${i}"></span></label><input id="d${i}" type="range" min="0" max="100" value="${Math.round(100*Math.log(f[3]/f[1])/Math.log(f[2]/f[1]))}"></div>`).join("")}<button class="go" id="dg">Lock in</button>`;
+ const val=i=>F[i][1]*(F[i][2]/F[i][1])**(+$("d"+i).value/100),N=()=>F.reduce((p,f,i)=>p*val(i),1);
+ F.forEach((f,i)=>{$("d"+i).oninput=()=>$("dv"+i).textContent=val(i)<10?val(i).toPrecision(2):Math.round(val(i)).toLocaleString();$("d"+i).oninput()});
+ draw=(W,H)=>{const n=N(),k=Math.min(400,Math.round(n));txt("Civilizations signaling now: "+(n<1?n.toFixed(3):Math.round(n).toLocaleString()),W/2,H-16,"#d6dade");
+  for(let i=0;i<k;i++){const a=i*2.4,r=Math.sqrt(i/400)*Math.min(W,H)*.4;ctx.fillStyle="#ff8a4d";ctx.fillRect(W/2+r*Math.cos(a),H/2+r*Math.sin(a),3,3)}};
+ tag("Station 9: <b>the Drake Equation</b>");
+ $("dg").onclick=()=>{const n=N();finish(10,n<1?`N = ${n.toFixed(3)}: an empty galaxy matches the silence`:`N = ${Math.round(n).toLocaleString()}: the silence needs explaining`,n<1?"Your galaxy is quiet, which matches what we observe. No Fermi paradox for you.":"With that many signals and silence in our data, you have a Fermi paradox. A simulation that only renders us is one answer; so are rare life, distance and timing. The silence fits all of them.")}}},
+
+{n:"Bostrom's prior",link:"/#bostrom",go(){
+ C.innerHTML=`<p>Bostrom: if civilizations reach the power to simulate (f<sub>p</sub>), choose to (f<sub>I</sub>), and run many (N<sub>I</sub>), most minds are simulated. Set your numbers. This becomes the prior for your ledger.</p>
+ <div class="ctl"><label for="b1">Reach the capability <span id="bv1"></span></label><input id="b1" type="range" min="0" max="100" value="20"></div>
+ <div class="ctl"><label for="b2">Choose to run simulations <span id="bv2"></span></label><input id="b2" type="range" min="0" max="100" value="10"></div>
+ <div class="ctl"><label for="b3">Simulations each <span id="bv3"></span></label><input id="b3" type="range" min="0" max="6" step="0.1" value="2"></div><button class="go" id="bg">Set my prior</button>`;
+ const f=()=>{const a=+$("b1").value/100,b=+$("b2").value/100,n=10**+$("b3").value;$("bv1").textContent=Math.round(a*100)+"%";$("bv2").textContent=Math.round(b*100)+"%";$("bv3").textContent=n<10?n.toFixed(1):Math.round(n).toLocaleString();const x=a*b*n;return x/(x+1)};
+ ["b1","b2","b3"].forEach(i=>$(i).oninput=f);f();
+ draw=(W,H)=>{const p=f(),w=W*.7,x=W*.15,y=H*.5;ctx.fillStyle="#24272b";ctx.fillRect(x,y,w,26);ctx.fillStyle="#ff8a4d";ctx.fillRect(x,y,w*p,26);txt("Share of minds that are simulated: "+(p*100).toFixed(1)+"%",W/2,y-14,"#d6dade")};
+ tag("Station 10: <b>Bostrom's trilemma</b>");
+ $("bg").onclick=()=>{prior=Math.min(.999,Math.max(.001,f()));finish(10,`Prior set to ${(prior*100).toFixed(1)}%`,`Your prior is ${(prior*100).toFixed(1)}%. Everything after this depends on evidence, and that's the part to look at closely.`)}}}
+];
+
+function list(){$("list").innerHTML=S.map((s,i)=>`<li class="${i<cur||res[i]?"done":""} ${i==cur?"on":""}"><i></i><span>${s.n}</span><b>${res[i]?"+"+res[i].pts:""}</b></li>`).join("")}
+function start(){draw=()=>{};S[cur].go();list();$("ledger").hidden=true}
+function end(){
+ draw=(W,H)=>{txt("Shift complete",W/2,H*.45,"#d6dade","center","600 30px Geist,sans-serif");txt(score+" / 100",W/2,H*.6,"#ff8a4d","center","500 24px 'Geist Mono',monospace")};
+ tag("Shift complete: <b>file your ledger</b>");C.innerHTML=`<p>All ten stations signed off. Your ledger is below.</p>`;list();
+ $("ledRows").innerHTML=S.map((s,i)=>`<tr><td><a href="${s.link}">${esc(s.n)}</a></td><td>${esc(res[i]?.found||"Skipped")}</td><td class="n">${i==9?"prior":"≈ 1"}</td></tr>`).join("");
+ const rank=score>=90?"Senior bench technician":score>=70?"Bench technician":score>=50?"Apprentice":"Visitor with a clipboard";
+ $("ledLede").textContent=`Score ${score} / 100: ${rank}. ${score>=70?"You read the instruments well.":"Some of these instruments are hard to read."} Here is what the readings prove.`;
+ $("post").innerHTML=`Prior ${(prior*100).toFixed(1)}% &times; nine ratios of about 1 = posterior <b>${(prior*100).toFixed(1)}%</b>. Every test so far is uninformative. That isn't a failure; it's the current state of physics, honestly reported.`;
+ $("ledger").hidden=false;$("ledger").scrollIntoView({behavior:reduce?"auto":"smooth"});
+}
+$("copy").onclick=async()=>{const t=`Bench Shift on arewesimulated.com: ${score}/100. Prior ${(prior*100).toFixed(1)}%, posterior ${(prior*100).toFixed(1)}%. Every test is a draw so far. https://arewesimulated.com/game/`;
+ try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied."}catch(e){$("copied").textContent=t}};
+$("restart").onclick=()=>{cur=0;score=0;res=[];prior=.33;$("sc").textContent=0;start()};
+start();
+}
+</script>
+</body>
+</html>
