@@ -18,11 +18,6 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif}
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto}.nav b{display:flex;align-items:center;gap:8px;font-weight:600;margin-right:10px;white-space:nowrap}
-.nav b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
-.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:0 12px;min-height:48px;display:flex;align-items:center;border-bottom:2px solid transparent}
-.nav a:hover,.nav a:focus-visible,.nav a[aria-current]{border-bottom-color:var(--acc);outline:none}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}main .wrap{padding-top:clamp(24px,4vw,48px);padding-bottom:48px}
 h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 0 12px}h2{font-size:22px;margin:40px 0 10px}h3{font-size:17px;margin:0 0 6px}
 p,li{max-width:70ch}.lead{color:var(--mut);font-size:18px}a{color:var(--acc)}
@@ -31,10 +26,27 @@ ol.steps{padding-left:22px}ol.steps li{margin:8px 0}code{font-family:"Geist Mono
 details{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px;text-align:center}footer a{color:var(--mut)}
+.hdr{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-row{padding:0 max(5vw,16px)}.hdr-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2px}
+.hdr a{flex:none;display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--mut)}
+.hdr a:hover{color:var(--ink)}.hdr a:focus-visible{color:var(--ink);outline:2px solid var(--acc);outline-offset:-3px}
+.hdr .brand{gap:8px;min-height:52px;margin-right:auto;padding-right:14px;font-weight:600;color:var(--ink)}
+.hdr .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.hdr .site{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.hdr .site a{min-height:52px;padding:0 12px;font-size:14.5px;border-bottom:2px solid transparent}
+.hdr .site a[aria-current]{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}
+.hdr .sub{border-top:1px solid var(--line)}.hdr .sub .hdr-in{overflow-x:auto;scrollbar-width:none}
+.hdr .sub span{flex:none;margin-right:10px;font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hdr .sub a{min-height:44px;padding:0 10px;font-size:13.5px}.hdr .sub a.on{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+.hdr .sm{display:none}
+@media(max-width:600px){.hdr .brand span,.hdr .sub span,.hdr .lg{display:none}.hdr .sm{display:inline}.hdr .site a{padding:0 10px}}
+@media(max-width:360px){.hdr .site a{padding:0 7px}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Site"><div class="wrap"><b><i></i>Are We Simulated?</b><a href="/">Test bench</a><a href="/gravity/">Gravity bench</a><a href="/guide/" aria-current="page">Guide &amp; FAQ</a><a href="/disclaimer/">Disclaimer &amp; privacy</a></div></nav>
+<div class="hdr">
+<div class="hdr-row"><div class="hdr-in"><a class="brand" href="/" aria-label="Are We Simulated? home"><i></i><span>Are We Simulated?</span></a><nav class="site" aria-label="Site"><a href="/"><span class="lg">Test bench</span><span class="sm">Bench</span></a><a href="/gravity/"><span class="lg">Gravity bench</span><span class="sm">Gravity</span></a><a href="/guide/" aria-current="page"><span class="lg">Guide &amp; FAQ</span><span class="sm">Guide</span></a><a href="/disclaimer/">Disclaimer</a></nav></div></div>
+</div>
 <main><div class="wrap">
 <h1>Guide &amp; FAQ</h1>
 <p class="lead">How to use the test bench in a few minutes, what every number means, and the questions people ask.</p>
