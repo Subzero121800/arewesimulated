@@ -157,7 +157,12 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 <section class="band" id="tests"><div class="wrap">
 <h2>How well is it tested? Very</h2>
 <p>If the speed limit were a frame rate, you might expect rough edges: jitter, rounding, or light of different colors arriving out of step. People have looked hard.</p>
-<table class="tbl stack"><thead><tr><th>Test</th><th>What was found</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Test</th><th>What was found</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec">
+<tr><td data-l="Test"><b>Clocks flown around the world (1971)</b></td><td data-l="What was found">Atomic clocks on airliners came back out of step with ones left on the ground, by the amounts relativity predicts for their speed and height.</td><td data-l="Verdict"><span class="v y">As predicted</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.1126/science.177.4044.168" target="_blank" rel="noopener">Hafele and Keating (1972)</a></td></tr>
+<tr><td data-l="Test"><b>GPS, every day</b></td><td data-l="What was found">Satellite clocks run about 38 microseconds a day fast: 7 slow from speed, 45 fast from weaker gravity. The system is built to correct for it and would drift by kilometers a day if it didn't.</td><td data-l="Verdict"><span class="v y">As predicted</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.12942/lrr-2003-1" target="_blank" rel="noopener">Ashby (2003)</a></td></tr>
+<tr><td data-l="Test"><b>Clocks at walking speed</b></td><td data-l="What was found">Optical clocks picked up the slowdown from moving at about 10 meters per second, and from being raised by a third of a meter.</td><td data-l="Verdict"><span class="v y">As predicted</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.1126/science.1192720" target="_blank" rel="noopener">Chou and colleagues (2010)</a></td></tr>
+<tr><td data-l="Test"><b>Does light's speed depend on its energy?</b></td><td data-l="What was found">Gamma rays of very different energies from one burst travelled for about 7 billion years and arrived within a second of each other. No sign of a grain at the scale tested.</td><td data-l="Verdict"><span class="v y">No grain seen</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/0908.1832" target="_blank" rel="noopener">Fermi collaboration (2009)</a></td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="load"><div class="wrap">
@@ -267,13 +272,6 @@ grip.addEventListener("pointerdown",e=>{grip.setPointerCapture(e.pointerId);gd=t
 cv2.addEventListener("click",place);
 grip.addEventListener("keydown",e=>{const k={ArrowUp:[0,2],ArrowDown:[0,-2],ArrowLeft:[-0.04,0],ArrowRight:[0.04,0]}[e.key];if(!k)return;e.preventDefault();x0=Math.min(1,Math.max(-1,x0+k[0]));$("age").value=+$("age").value+k[1];cone()});
 
-const REC=[
- ["Clocks flown around the world (1971)","Atomic clocks on airliners came back out of step with ones left on the ground, by the amounts relativity predicts for their speed and height.","y","As predicted",A("10.1126/science.177.4044.168","Hafele and Keating (1972)")],
- ["GPS, every day","Satellite clocks run about 38 microseconds a day fast: 7 slow from speed, 45 fast from weaker gravity. The system is built to correct for it and would drift by kilometers a day if it didn't.","y","As predicted",A("10.12942/lrr-2003-1","Ashby (2003)")],
- ["Clocks at walking speed","Optical clocks picked up the slowdown from moving at about 10 meters per second, and from being raised by a third of a meter.","y","As predicted",A("10.1126/science.1192720","Chou and colleagues (2010)")],
- ["Does light's speed depend on its energy?","Gamma rays of very different energies from one burst travelled for about 7 billion years and arrived within a second of each other. No sign of a grain at the scale tested.","y","No grain seen",A("0908.1832","Fermi collaboration (2009)")]
-];
-$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
 }
 </script>
 </body>

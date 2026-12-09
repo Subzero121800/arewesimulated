@@ -158,7 +158,12 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 
 <section class="band" id="claims"><div class="wrap">
 <h2>Four claims, and where each stands</h2>
-<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec">
+<tr><td data-l="Claim"><b>The universe has done about 10<sup>120</sup> operations</b></td><td data-l="What's actually there">A careful estimate from the energy and age of the universe. An order of magnitude, not a count.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/quant-ph/0110141" target="_blank" rel="noopener">Lloyd (2002)</a></td></tr>
+<tr><td data-l="Claim"><b>So simulating it is impossible</b></td><td data-l="What's actually there">Impossible in full detail inside a universe like ours. Nothing is known about the physics, size or age of a host, so nothing follows about them.</td><td data-l="Verdict"><span class="v m">Partly</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/quant-ph/9908043" target="_blank" rel="noopener">Lloyd (2000)</a></td></tr>
+<tr><td data-l="Claim"><b>Simulating only minds is cheap</b></td><td data-l="What's actually there">Cheap if a brain can be run as a computation at the rate Bostrom assumes. That is an assumption, and brain science has not settled it.</td><td data-l="Verdict"><span class="v m">Partly</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.1111/1467-9213.00309" target="_blank" rel="noopener">Bostrom (2003)</a></td></tr>
+<tr><td data-l="Claim"><b>A slow host would feel like lag</b></td><td data-l="What's actually there">No. People inside a simulation experience one step after the next however long the host takes between them. A pause outside is invisible inside.</td><td data-l="Verdict"><span class="v n">Doesn't follow</span></td><td class="st" data-l="Source">Follows from the setup: inside time is counted in steps.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="verdict"><div class="wrap">
@@ -224,13 +229,6 @@ function draw(){
 ["job","ops","mass","time"].forEach(i=>$(i).addEventListener("input",calc));
 calc();shown=[Math.log10(st.need),0];draw();
 
-const REC=[
- ["The universe has done about 10<sup>120</sup> operations","A careful estimate from the energy and age of the universe. An order of magnitude, not a count.","y","Holds up",A("quant-ph/0110141","Lloyd (2002)")],
- ["So simulating it is impossible","Impossible in full detail inside a universe like ours. Nothing is known about the physics, size or age of a host, so nothing follows about them.","m","Partly",A("quant-ph/9908043","Lloyd (2000)")],
- ["Simulating only minds is cheap","Cheap if a brain can be run as a computation at the rate Bostrom assumes. That is an assumption, and brain science has not settled it.","m","Partly",A("10.1111/1467-9213.00309","Bostrom (2003)")],
- ["A slow host would feel like lag","No. People inside a simulation experience one step after the next however long the host takes between them. A pause outside is invisible inside.","n","Doesn't follow","Follows from the setup: inside time is counted in steps."]
-];
-$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
 }
 </script>
 </body>

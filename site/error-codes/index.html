@@ -154,7 +154,12 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 <section class="band" id="hype"><div class="wrap">
 <h2>Hype versus result</h2>
 <p>You may have heard that physicists found error-correcting code, "like the kind in a web browser," buried in the equations of the universe. There are two real pieces of work behind stories like that. They say less than the headline, and the second is more interesting than the first.</p>
-<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec">
+<tr><td data-l="Claim"><b>Error-correcting codes are hidden in the equations of supersymmetry</b></td><td data-l="What's actually there">True as mathematics. Classifying one family of supersymmetric equations needs the same objects as classifying doubly-even binary codes. The codes label how the equations are organized. Nothing is being corrected, and supersymmetry itself has not been seen in any experiment.</td><td data-l="Verdict"><span class="v m">Real math, overread</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/1108.4124" target="_blank" rel="noopener">Doran, Faux, Gates and colleagues (2011)</a></td></tr>
+<tr><td data-l="Claim"><b>So the universe runs the same code as a web browser</b></td><td data-l="What's actually there">No. Browsers and physics share linear algebra, as bridges and violins share wave equations. Shared math is not shared software.</td><td data-l="Verdict"><span class="v n">Hype</span></td><td class="st" data-l="Source">Follows from the paper above, which makes no such claim.</td></tr>
+<tr><td data-l="Claim"><b>Spacetime behaves like a quantum error-correcting code</b></td><td data-l="What's actually there">A real and influential result: in holographic models, the inside of space is encoded on its boundary so that it survives the loss of part of the boundary, exactly as a code protects data. Shown for a model universe with a geometry unlike ours.</td><td data-l="Verdict"><span class="v y">Real result, in a model</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/1411.7041" target="_blank" rel="noopener">Almheiri, Dong and Harlow (2015)</a>; <a class="s" href="https://arxiv.org/abs/1503.06237" target="_blank" rel="noopener">Pastawski, Yoshida, Harlow and Preskill (2015)</a></td></tr>
+<tr><td data-l="Claim"><b>Finding a code means there is a coder</b></td><td data-l="What's actually there">Codes are patterns of redundancy. Hamming designed his; the ones in physics fall out of consistency conditions nobody chose.</td><td data-l="Verdict"><span class="v n">Doesn't follow</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x" target="_blank" rel="noopener">Hamming (1950)</a></td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
@@ -226,13 +231,6 @@ $("clear").onclick=()=>{noise=noise.map(()=>0);show()};
 $("rand").onclick=()=>{noise=noise.map(()=>0);noise[Math.floor(Math.random()*7)]=1;show()};
 show();
 
-const REC=[
- ["Error-correcting codes are hidden in the equations of supersymmetry","True as mathematics. Classifying one family of supersymmetric equations needs the same objects as classifying doubly-even binary codes. The codes label how the equations are organized. Nothing is being corrected, and supersymmetry itself has not been seen in any experiment.","m","Real math, overread",A("1108.4124","Doran, Faux, Gates and colleagues (2011)")],
- ["So the universe runs the same code as a web browser","No. Browsers and physics share linear algebra, as bridges and violins share wave equations. Shared math is not shared software.","n","Hype","Follows from the paper above, which makes no such claim."],
- ["Spacetime behaves like a quantum error-correcting code","A real and influential result: in holographic models, the inside of space is encoded on its boundary so that it survives the loss of part of the boundary, exactly as a code protects data. Shown for a model universe with a geometry unlike ours.","y","Real result, in a model",A("1411.7041","Almheiri, Dong and Harlow (2015)")+"; "+A("1503.06237","Pastawski, Yoshida, Harlow and Preskill (2015)")],
- ["Finding a code means there is a coder","Codes are patterns of redundancy. Hamming designed his; the ones in physics fall out of consistency conditions nobody chose.","n","Doesn't follow",A("10.1002/j.1538-7305.1950.tb00463.x","Hamming (1950)")]
-];
-$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
 }
 </script>
 </body>

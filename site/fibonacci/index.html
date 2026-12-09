@@ -26,6 +26,7 @@ h2{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:bal
 button,select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 14px;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -157,7 +158,18 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 <h2>"In all beings"? The record says: in many plants, not in everything</h2>
 <p>The pattern is real and striking where it occurs. But a lot of famous examples don't survive a ruler. A simulation test bench only works if it's strict about this, so here's the scorecard.</p>
 <div class="filt" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="y" aria-pressed="false">Holds up</button><button data-f="m" aria-pressed="false">Partly</button><button data-f="n" aria-pressed="false">Myth</button></div>
-<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec">
+<tr><td data-l="Claim"><b>Sunflower seed heads</b></td><td data-l="What's actually there">Spiral arm counts are usually neighboring Fibonacci numbers like 34 and 55. A 2016 citizen-science count of hundreds of heads found most fit, but roughly one in five was irregular or off-pattern.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1098/rsos.160091" target="_blank" rel="noopener" style="color:var(--acc)">Swinton, Ochu and colleagues (2016)</a></td></tr>
+<tr><td data-l="Claim"><b>Pinecones and pineapples</b></td><td data-l="What's actually there">Scale spirals run in Fibonacci pairs such as 8 and 13. Very consistent.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1017/CBO9780511666933" target="_blank" rel="noopener" style="color:var(--acc)">Jean, Phyllotaxis (1994)</a></td></tr>
+<tr><td data-l="Claim"><b>Leaf arrangement</b></td><td data-l="What's actually there">Many plant species place leaves at Fibonacci fractions of a turn (2/5, 3/8, 5/13). Common, but not universal; some use opposite or whorled leaves.</td><td data-l="Verdict"><span class="v m">Partly</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1126/science.196.4287.270" target="_blank" rel="noopener" style="color:var(--acc)">Mitchison (1977)</a></td></tr>
+<tr><td data-l="Claim"><b>Honeybee family tree</b></td><td data-l="What's actually there">A male bee has one parent, a female has two, so the number of ancestors per generation is exactly Fibonacci. Real, and pure arithmetic.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="src" data-l="Source">Follows from the rule: count the ancestors yourself.</td></tr>
+<tr><td data-l="Claim"><b>Quasicrystals and the quantum world</b></td><td data-l="What's actually there">The golden ratio appears in quasicrystal structure, and in 2010 a magnetic crystal near a quantum transition showed two excitation energies in the ratio 1.618.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1103/PhysRevLett.53.1951" target="_blank" rel="noopener" style="color:var(--acc)">Shechtman and colleagues (1984)</a>; <a href="https://doi.org/10.1126/science.1180085" target="_blank" rel="noopener" style="color:var(--acc)">Coldea and colleagues (2010)</a></td></tr>
+<tr><td data-l="Claim"><b>Fibonacci's rabbits</b></td><td data-l="What's actually there">The original 1202 puzzle. Real rabbits breed nothing like it; it was always a math exercise.</td><td data-l="Verdict"><span class="v n">Myth</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1007/978-1-4613-0079-3" target="_blank" rel="noopener" style="color:var(--acc)">Liber Abaci, Sigler translation (2002)</a></td></tr>
+<tr><td data-l="Claim"><b>Nautilus shell</b></td><td data-l="What's actually there">It is a logarithmic spiral, but measured shells widen by about 1.33 every quarter turn. A golden spiral needs 1.618.</td><td data-l="Verdict"><span class="v n">Myth</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1080/07468342.2005.11922119" target="_blank" rel="noopener" style="color:var(--acc)">Falbo (2005)</a></td></tr>
+<tr><td data-l="Claim"><b>Human face and body</b></td><td data-l="What's actually there">Measurements of fingers, faces and body proportions don't land on φ any better than on nearby numbers. Pick enough lengths and some ratio will.</td><td data-l="Verdict"><span class="v n">Myth</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1080/07468342.1992.11973428" target="_blank" rel="noopener" style="color:var(--acc)">Markowsky (1992)</a></td></tr>
+<tr><td data-l="Claim"><b>Galaxies and hurricanes</b></td><td data-l="What's actually there">Spiral, yes. Golden, no. Their pitch angles vary widely.</td><td data-l="Verdict"><span class="v n">Myth</span></td><td class="src" data-l="Source"><a href="https://arxiv.org/abs/1202.4780" target="_blank" rel="noopener" style="color:var(--acc)">Davis and colleagues (2012)</a></td></tr>
+<tr><td data-l="Claim"><b>DNA</b></td><td data-l="What's actually there">A double-helix turn is about 34 Å long and roughly 20 Å wide, close to two Fibonacci numbers. A suggestive coincidence, with no known mechanism.</td><td data-l="Verdict"><span class="v m">Partly</span></td><td class="src" data-l="Source"><a href="https://doi.org/10.1038/171737a0" target="_blank" rel="noopener" style="color:var(--acc)">Watson and Crick (1953)</a></td></tr>
+</tbody></table>
 </div></section>
 
 <style>
@@ -277,19 +289,7 @@ function ratios(){
 $("s1").addEventListener("input",ratios);$("s2").addEventListener("input",ratios);ratios();
 
 const S=(u,t)=>`<a href="${u.startsWith("10.")?"https://doi.org/"+u:"https://arxiv.org/abs/"+u}" target="_blank" rel="noopener" style="color:var(--acc)">${t}</a>`;
-const REC=[
- ["Sunflower seed heads","Spiral arm counts are usually neighboring Fibonacci numbers like 34 and 55. A 2016 citizen-science count of hundreds of heads found most fit, but roughly one in five was irregular or off-pattern.","y","Holds up",S("10.1098/rsos.160091","Swinton, Ochu and colleagues (2016)")],
- ["Pinecones and pineapples","Scale spirals run in Fibonacci pairs such as 8 and 13. Very consistent.","y","Holds up",S("10.1017/CBO9780511666933","Jean, Phyllotaxis (1994)")],
- ["Leaf arrangement","Many plant species place leaves at Fibonacci fractions of a turn (2/5, 3/8, 5/13). Common, but not universal; some use opposite or whorled leaves.","m","Partly",S("10.1126/science.196.4287.270","Mitchison (1977)")],
- ["Honeybee family tree","A male bee has one parent, a female has two, so the number of ancestors per generation is exactly Fibonacci. Real, and pure arithmetic.","y","Holds up","Follows from the rule: count the ancestors yourself."],
- ["Quasicrystals and the quantum world","The golden ratio appears in quasicrystal structure, and in 2010 a magnetic crystal near a quantum transition showed two excitation energies in the ratio 1.618.","y","Holds up",S("10.1103/PhysRevLett.53.1951","Shechtman and colleagues (1984)")+"; "+S("10.1126/science.1180085","Coldea and colleagues (2010)")],
- ["Fibonacci's rabbits","The original 1202 puzzle. Real rabbits breed nothing like it; it was always a math exercise.","n","Myth",S("10.1007/978-1-4613-0079-3","Liber Abaci, Sigler translation (2002)")],
- ["Nautilus shell","It is a logarithmic spiral, but measured shells widen by about 1.33 every quarter turn. A golden spiral needs 1.618.","n","Myth",S("10.1080/07468342.2005.11922119","Falbo (2005)")],
- ["Human face and body","Measurements of fingers, faces and body proportions don't land on &phi; any better than on nearby numbers. Pick enough lengths and some ratio will.","n","Myth",S("10.1080/07468342.1992.11973428","Markowsky (1992)")],
- ["Galaxies and hurricanes","Spiral, yes. Golden, no. Their pitch angles vary widely.","n","Myth",S("1202.4780","Davis and colleagues (2012)")],
- ["DNA","A double-helix turn is about 34 &Aring; long and roughly 20 &Aring; wide, close to two Fibonacci numbers. A suggestive coincidence, with no known mechanism.","m","Partly",S("10.1038/171737a0","Watson and Crick (1953)")]
-];
-function rec(f){$("rec").innerHTML=REC.filter(r=>f=="all"||r[2]==f).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="src">${r[4]}</td></tr>`).join("")}
+function rec(f){document.querySelectorAll("#rec tr").forEach(r=>r.hidden=f!="all"&&!r.querySelector(".v").classList.contains(f))}
 document.querySelectorAll(".filt button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filt button").forEach(x=>x.setAttribute("aria-pressed",x==b));rec(b.dataset.f)});
 rec("all");
 }

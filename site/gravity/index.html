@@ -168,9 +168,14 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 @media(max-width:600px){.lrow{grid-template-columns:92px minmax(0,1fr) 84px;font-size:13.5px}}
 </style>
 <section class="band" id="ladder"><div class="wrap">
-<h2>The force ladder: gravity sits 36 rungs below everything else</h2>
+<h2>The force ladder: gravity sits about 38 powers of ten below the strong force</h2>
 <p>Relative strength of the four forces between two protons at close range, on a log scale. Each bar step is a factor of ten. Gravity's bar is there; it's just that small.</p>
-<div class="ladder" id="lad"></div>
+<div class="ladder" id="lad">
+<div class="lrow"><span>Strong</span><div class="lbar"><i style="width:100%"></i></div><b>1</b></div>
+<div class="lrow"><span>Electromagnetic</span><div class="lbar"><i style="width:94.52122931498357%"></i></div><b>1/137</b></div>
+<div class="lrow"><span>Weak</span><div class="lbar"><i style="width:84.61538461538461%"></i></div><b>~10⁻⁶</b></div>
+<div class="lrow g"><span>Gravity</span><div class="lbar"><i style="width:1.9765436195952335%"></i></div><b>~6×10⁻³⁹</b></div>
+</div>
 <div class="pair"><label for="pr">Compare electric repulsion with gravity between</label>
  <select id="pr"><option value="e">two electrons</option><option value="p" selected>two protons</option><option value="a">two alpha particles</option></select></div>
 <p>Electric force is <span class="big" id="ratio"></span> times stronger, at any distance, since both fall off as 1/r&sup2;.</p>
@@ -179,7 +184,7 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 
 <section class="band" id="light"><div class="wrap">
 <h2>Maybe gravity isn't weak. Maybe particles are light.</h2>
-<p>This is where perspective changes the question. Gravity has a natural mass scale built into it: the Planck mass, about 22 micrograms, roughly a speck of dust. Two Planck masses attract by gravity about as strongly as two electric charges repel. Gravity only looks feeble because the particles we're made of are tiny next to that scale.</p>
+<p>This is where perspective changes the question. Gravity has a natural mass scale built into it: the Planck mass, about 22 micrograms. Two Planck masses attract by gravity about 137 times harder than two electrons repel. Gravity only looks feeble because the particles we're made of are tiny next to that scale.</p>
 <div class="cards">
  <div class="card"><span class="k">Proton mass &divide; Planck mass</span><p class="big" id="mr"></p></div>
  <div class="card"><span class="k">Square it: gravity's coupling for protons</span><p class="big" id="ag"></p></div>
@@ -222,7 +227,14 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 </style>
 <section class="band" id="answers"><div class="wrap">
 <h2>Six explanations on the table, and where each stands</h2>
-<table class="tbl stack"><thead><tr><th>Idea</th><th>What it says</th><th>Status</th><th>Source</th></tr></thead><tbody id="ans"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Idea</th><th>What it says</th><th>Status</th><th>Source</th></tr></thead><tbody id="ans">
+<tr><td data-l="Idea"><b>Supersymmetry</b></td><td data-l="What it says">Every particle has a partner whose loop cancels the big corrections, so no fine-tuning is needed.</td><td class="st" data-l="Status">Under pressure: no partners seen in LHC data so far.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/hep-ph/9709356" target="_blank" rel="noopener" style="color:var(--acc)">Martin (1997)</a></td></tr>
+<tr><td data-l="Idea"><b>Large extra dimensions</b></td><td data-l="What it says">Gravity leaks into hidden dimensions, so it only looks weak in our 3. The true gravity scale could be near the TeV.</td><td class="st" data-l="Status">Constrained: lab tests of gravity down to tens of micrometers and LHC searches find nothing yet.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/hep-ph/9803315" target="_blank" rel="noopener" style="color:var(--acc)">Arkani-Hamed, Dimopoulos and Dvali (1998)</a>; test: <a href="https://arxiv.org/abs/2002.11761" target="_blank" rel="noopener" style="color:var(--acc)">Lee and colleagues (2020)</a></td></tr>
+<tr><td data-l="Idea"><b>Warped extra dimension</b></td><td data-l="What it says">A curved fifth dimension exponentially shrinks energy scales on our side of it.</td><td class="st" data-l="Status">Open: predicted new particles not yet found.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/hep-ph/9905221" target="_blank" rel="noopener" style="color:var(--acc)">Randall and Sundrum (1999)</a></td></tr>
+<tr><td data-l="Idea"><b>Relaxion</b></td><td data-l="What it says">The Higgs mass rolled down during the early universe and stopped at a small value on its own.</td><td class="st" data-l="Status">Speculative: hard to test directly.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/1504.07551" target="_blank" rel="noopener" style="color:var(--acc)">Graham, Kaplan and Rajendran (2015)</a></td></tr>
+<tr><td data-l="Idea"><b>Multiverse selection</b></td><td data-l="What it says">Many universes with many values; atoms and observers only form where the hierarchy is large.</td><td class="st" data-l="Status">Untestable for now; explains anything, predicts little.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/hep-ph/9707380" target="_blank" rel="noopener" style="color:var(--acc)">Agrawal, Barr, Donoghue and Seckel (1997)</a></td></tr>
+<tr><td data-l="Idea"><b>Naturalness is wrong</b></td><td data-l="What it says">Small numbers just happen. Physics owes us no reason for this one.</td><td class="st" data-l="Status">Philosophically live; unsatisfying to many physicists.</td><td class="st" data-l="Source"><a href="https://arxiv.org/abs/1801.02176" target="_blank" rel="noopener" style="color:var(--acc)">Hossenfelder (2018)</a></td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="verdict"><div class="wrap">
@@ -350,8 +362,6 @@ const ro=new ResizeObserver(size);ro.observe(cv);size();calc();
 if(RM)lift=target;
 draw();
 
-const LAD=[["Strong","1",1],["Electromagnetic","1/137",1/137],["Weak","~10⁻⁶",1e-6],["Gravity","~6×10⁻³⁹",5.9e-39]];
-$("lad").innerHTML=LAD.map(([n,l,v])=>{const w=Math.max(1.5,(39+Math.log10(v))/39*100);return `<div class="lrow${n=="Gravity"?" g":""}"><span>${n}</span><div class="lbar"><i style="width:${w}%"></i></div><b>${l}</b></div>`}).join("");
 function pair(){const m={e:me,p:mp,a:ma}[$("pr").value],q={e:1,p:1,a:2}[$("pr").value];$("ratio").innerHTML=sup(ke*(q*qe)**2/(G*m*m))}
 $("pr").addEventListener("change",pair);pair();
 $("mr").innerHTML=sup(mp/MP);$("ag").innerHTML=sup((mp/MP)**2);
@@ -366,15 +376,6 @@ function tune(){
 $("cut").addEventListener("input",tune);tune();
 
 const S=(id,t)=>`<a href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener" style="color:var(--acc)">${t}</a>`;
-const ANS=[
- ["Supersymmetry","Every particle has a partner whose loop cancels the big corrections, so no fine-tuning is needed.","Under pressure: no partners seen in LHC data so far.",S("hep-ph/9709356","Martin (1997)")],
- ["Large extra dimensions","Gravity leaks into hidden dimensions, so it only looks weak in our 3. The true gravity scale could be near the TeV.","Constrained: lab tests of gravity down to tens of micrometers and LHC searches find nothing yet.",S("hep-ph/9803315","Arkani-Hamed, Dimopoulos and Dvali (1998)")+"; test: "+S("2002.11761","Lee and colleagues (2020)")],
- ["Warped extra dimension","A curved fifth dimension exponentially shrinks energy scales on our side of it.","Open: predicted new particles not yet found.",S("hep-ph/9905221","Randall and Sundrum (1999)")],
- ["Relaxion","The Higgs mass rolled down during the early universe and stopped at a small value on its own.","Speculative: hard to test directly.",S("1504.07551","Graham, Kaplan and Rajendran (2015)")],
- ["Multiverse selection","Many universes with many values; atoms and observers only form where the hierarchy is large.","Untestable for now; explains anything, predicts little.",S("hep-ph/9707380","Agrawal, Barr, Donoghue and Seckel (1997)")],
- ["Naturalness is wrong","Small numbers just happen. Physics owes us no reason for this one.","Philosophically live; unsatisfying to many physicists.",S("1801.02176","Hossenfelder (2018)")]
-];
-$("ans").innerHTML=ANS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="st">${r[2]}</td><td class="st">${r[3]}</td></tr>`).join("");
 }
 </script>
 </body>

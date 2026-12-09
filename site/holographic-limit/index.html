@@ -171,7 +171,12 @@ addEventListener('scroll',spy,{passive:true});spy()}</script>
 
 <section class="band" id="claims"><div class="wrap">
 <h2>Four claims, and where each stands</h2>
-<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec"></tbody></table>
+<table class="tbl stack"><thead><tr><th>Claim</th><th>What's actually there</th><th>Verdict</th><th>Source</th></tr></thead><tbody id="rec">
+<tr><td data-l="Claim"><b>Any region has a maximum amount of information</b></td><td data-l="What's actually there">Yes. Bekenstein showed in 1981 that entropy is bounded by the size and energy of a system, and black holes saturate the bound.</td><td data-l="Verdict"><span class="v y">Holds up</span></td><td class="st" data-l="Source"><a class="s" href="https://doi.org/10.1103/PhysRevD.23.287" target="_blank" rel="noopener">Bekenstein (1981)</a></td></tr>
+<tr><td data-l="Claim"><b>The limit goes with area, so the world is a hologram</b></td><td data-l="What's actually there">The area law is solid for black holes. The stronger idea, that everything inside a region is encoded on its boundary, is a conjecture: precise in certain model universes, unproven for ours.</td><td data-l="Verdict"><span class="v m">Partly</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/gr-qc/9310026" target="_blank" rel="noopener">'t Hooft (1993)</a>; <a class="s" href="https://arxiv.org/abs/hep-th/9409089" target="_blank" rel="noopener">Susskind (1995)</a>; <a class="s" href="https://arxiv.org/abs/hep-th/0203101" target="_blank" rel="noopener">Bousso (2002)</a></td></tr>
+<tr><td data-l="Claim"><b>Space is made of Planck-size pixels</b></td><td data-l="What's actually there">The bound counts states. It does not say space is a grid, and an experiment built to hear one kind of pixel noise heard nothing.</td><td data-l="Verdict"><span class="v n">Not shown</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/1703.08503" target="_blank" rel="noopener">Holometer (2017)</a></td></tr>
+<tr><td data-l="Claim"><b>A cap proves someone is rationing memory</b></td><td data-l="What's actually there">The cap follows from gravity plus quantum mechanics with no extra rule. A universe nobody built would have it too.</td><td data-l="Verdict"><span class="v n">Doesn't follow</span></td><td class="st" data-l="Source"><a class="s" href="https://arxiv.org/abs/hep-th/0203101" target="_blank" rel="noopener">Bousso (2002)</a></td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="verdict"><div class="wrap">
@@ -261,13 +266,6 @@ rows.push(["universe's horizon",2.6e122/LN2,hol(1.485e26)]);
 const LAB={"hard drive":"20 TB hard drive","brain":"Human brain","black hole":"Solar-mass black hole","universe":"Everything in the universe","universe's horizon":"The universe's own horizon"};
 $("met").innerHTML=rows.map(r=>`<div class="mrow"><span>${LAB[r[0]]}</span><div class="mbar"><i style="width:${Math.log10(r[2])/1.25}%"></i><s style="width:${Math.log10(r[1])/1.25}%"></s></div><b>${pow(r[1])} of ${pow(r[2])}</b></div>`).join("");
 
-const REC=[
- ["Any region has a maximum amount of information","Yes. Bekenstein showed in 1981 that entropy is bounded by the size and energy of a system, and black holes saturate the bound.","y","Holds up",A("10.1103/PhysRevD.23.287","Bekenstein (1981)")],
- ["The limit goes with area, so the world is a hologram","The area law is solid for black holes. The stronger idea, that everything inside a region is encoded on its boundary, is a conjecture: precise in certain model universes, unproven for ours.","m","Partly",A("gr-qc/9310026","'t Hooft (1993)")+"; "+A("hep-th/9409089","Susskind (1995)")+"; "+A("hep-th/0203101","Bousso (2002)")],
- ["Space is made of Planck-size pixels","The bound counts states. It does not say space is a grid, and an experiment built to hear one kind of pixel noise heard nothing.","n","Not shown",A("1703.08503","Holometer (2017)")],
- ["A cap proves someone is rationing memory","The cap follows from gravity plus quantum mechanics with no extra rule. A universe nobody built would have it too.","n","Doesn't follow",A("hep-th/0203101","Bousso (2002)")]
-];
-$("rec").innerHTML=REC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="v ${r[2]}">${r[3]}</span></td><td class="st">${r[4]}</td></tr>`).join("");
 }
 </script>
 </body>
