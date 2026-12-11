@@ -43,6 +43,22 @@ Every real version of these tests run on our universe has come back null so far.
 | **Bostrom's argument** | Turn three fractions into the odds that a mind like ours is simulated, and use that as your prior. |
 | **Our universe** | The same tests run for real, with links to the papers. |
 
+### Every page
+
+| Page | What you do there |
+|---|---|
+| [Test bench](https://arewesimulated.com/) (`/`) | The bench, the four detectors, the verdict, Drake, Fermi, Bostrom and the real-universe record, on one page. |
+| [Gravity](https://arewesimulated.com/gravity/) | Lift a paperclip with a magnet, compare the four forces on a log scale, and see how finely the Higgs mass is tuned. |
+| [Light speed](https://arewesimulated.com/light-speed/) | Run a light clock at any speed and test whether the speed of light looks like a host's update rate. |
+| [Holographic limit](https://arewesimulated.com/holographic-limit/) | Compare a hard drive, a brain, a black hole and the universe against the most bits their surface can hold. |
+| [Compute budget](https://arewesimulated.com/compute-budget/) | Pick a host computer and see whether physics lets it run the whole universe, or only the minds in it. |
+| [Error codes](https://arewesimulated.com/error-codes/) | Break and repair a real error-correcting code, then read what the "code in physics" papers actually claim. |
+| [Fibonacci](https://arewesimulated.com/fibonacci/) | Grow a sunflower seed by seed, move off the golden angle, and sort the true Fibonacci claims from the myths. |
+| [Glitch reports](https://arewesimulated.com/glitches/) | Take a one-minute false-memory test, work out real coincidence odds, and see Mandela-effect reports scored against research. |
+| [Bench Shift](https://arewesimulated.com/game/) (`/game/`) | A ten-station browser game that runs the site's tests as lab stations and scores your evidence ledger. |
+| [Guide & FAQ](https://arewesimulated.com/guide/) | How to use the bench and what each detector and number means. |
+| [Disclaimer & privacy](https://arewesimulated.com/disclaimer/) | What the odds mean, how sources are summarised, and what the site does with your data (nothing). |
+
 ### The four detectors
 
 | Detector | What a cheap simulation would leak | Signature |
