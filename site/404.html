@@ -5,16 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found · Are We Simulated?</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="This region of the universe was never rendered.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--acc:#ff4f00}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;text-align:center;padding:24px}
-h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}p{color:var(--mut);max-width:42ch;margin:0 auto 22px}
-a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--mut:light-dark(#5b5f66,#9a9ea5);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--blu:light-dark(#1f5fbf,#6ea8ff)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:48px 16px 32px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:2px 8px;margin-bottom:18px}
+h1{position:relative;font-size:clamp(30px,7vw,52px);line-height:1.1;margin:0 0 14px;font-weight:600}
+h1 .g{position:relative;display:inline-block}
+h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden;pointer-events:none}
+h1 .g::before{color:var(--acc);transform:translate(2px,0);clip-path:inset(10% 0 60% 0);animation:gl1 2.6s steps(1) infinite}
+h1 .g::after{color:var(--blu);transform:translate(-2px,0);clip-path:inset(65% 0 5% 0);animation:gl2 3.1s steps(1) infinite}
+@keyframes gl1{0%,88%,100%{opacity:0}89%{opacity:1;clip-path:inset(12% 0 58% 0);transform:translate(3px,-1px)}93%{opacity:1;clip-path:inset(40% 0 30% 0);transform:translate(-3px,1px)}96%{opacity:0}}
+@keyframes gl2{0%,84%,100%{opacity:0}85%{opacity:1;clip-path:inset(70% 0 4% 0);transform:translate(-3px,0)}90%{opacity:1;clip-path:inset(20% 0 62% 0);transform:translate(2px,1px)}94%{opacity:0}}
+.void{height:10px;margin:22px 0;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 9px,var(--acc) 9px 11px,transparent 11px 17px);opacity:.18;animation:scan 1.8s linear infinite}
+@keyframes scan{to{background-position:68px 0}}
+@media (prefers-reduced-motion:reduce){h1 .g::before,h1 .g::after,.void{animation:none;opacity:0}.void{opacity:.18}}
+p{color:var(--mut);margin:0 0 16px;max-width:60ch}
+.log{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.7;margin:22px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.log b{color:var(--acc);font-weight:500}.log i{color:var(--mut);font-style:normal}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+h2{font-size:15px;margin:34px 0 10px;font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+ul a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--pan);color:var(--ink);text-decoration:none}
+ul a:hover,ul a:focus-visible{border-color:var(--acc)}
+.bot{margin-top:30px;font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:20px 16px 28px;border-top:1px solid var(--line)}
+footer .coffee{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-bottom:10px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
 </style>
 </head>
-<body><main>
-<h1>This page was never rendered.</h1>
-<p>Nothing exists at this address. Either it was never there, or the host skipped it because nobody was looking.</p>
-<a href="/">Back to the test bench</a>
-</main></body>
+<body>
+<main>
+<span class="tag mono">Error 404 · render skipped</span>
+<h1><span class="g" data-t="This region was never rendered.">This region was never rendered.</span></h1>
+<p>Nothing exists at this address. Either it never did, or the host decided nobody would look here and saved the compute. You looked. Awkward.</p>
+<div class="void" aria-hidden="true"></div>
+<div class="log mono" role="note"><b>ERR_UNRENDERED_REGION</b> 0x194
+<i>observer:</i>   present (that is you)
+<i>region:</i>     this URL
+<i>state:</i>      lazy, never evaluated
+<i>resolution:</i> walk back to a part of the universe that has been computed</div>
+<a class="btn" href="/">Back to the test bench</a>
+
+<h2>Regions that have been rendered</h2>
+<ul>
+<li><a href="/">Test bench</a></li>
+<li><a href="/game/">Play Bench Shift</a></li>
+<li><a href="/gravity/">Gravity</a></li>
+<li><a href="/light-speed/">Light speed</a></li>
+<li><a href="/holographic-limit/">Holographic limit</a></li>
+<li><a href="/compute-budget/">Compute budget</a></li>
+<li><a href="/error-codes/">Error codes</a></li>
+<li><a href="/fibonacci/">Fibonacci</a></li>
+<li><a href="/glitches/">Glitch reports</a></li>
+<li><a href="/guide/">Guide &amp; FAQ</a></li>
+<li><a href="/disclaimer/">Disclaimer &amp; privacy</a></li>
+</ul>
+
+<p class="bot mono">Looking for wp-login.php, xmlrpc.php or wlwmanifest.xml? No WordPress was ever simulated in this universe. There is nothing to log in to, so please stop asking.</p>
+</main>
+<footer><a class="coffee" href="https://buymeacoffee.com/jcinc" target="_blank" rel="noopener">&#9749; Buy me a coffee</a><br>&copy; ResilientMind AI LLC 2026 | Joseph C McGinty Jr</footer>
+</body>
 </html>
