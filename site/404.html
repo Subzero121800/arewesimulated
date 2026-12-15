@@ -36,15 +36,27 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 ul a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--pan);color:var(--ink);text-decoration:none}
 ul a:hover,ul a:focus-visible{border-color:var(--acc)}
 .bot{margin-top:30px;font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;background:repeating-linear-gradient(0deg,rgba(127,127,127,.10) 0 1px,transparent 1px 3px)}
+.fx i{position:absolute;left:0;right:0;display:block;mix-blend-mode:difference;background:var(--acc)}
+.fx i:nth-child(1){top:18%;height:6px}.fx i:nth-child(2){top:47%;height:2px;background:var(--blu)}.fx i:nth-child(3){top:73%;height:10px;opacity:.6}
+body.gl .fx{opacity:1;animation:fxj .32s steps(3)}
+@keyframes fxj{0%{transform:translateY(0)}33%{transform:translateY(-14px)}66%{transform:translateY(22px)}100%{transform:translateY(-4px)}}
+body.gl main{animation:shk .32s steps(4);text-shadow:2px 0 rgba(255,79,0,.75),-2px 0 rgba(110,168,255,.75)}
+@keyframes shk{0%{transform:translate(0)}25%{transform:translate(-4px,1px) skewX(-2deg)}50%{transform:translate(5px,-1px)}75%{transform:translate(-2px,0) skewX(3deg)}100%{transform:translate(0)}}
+body.gl .log,body.gl .btn{animation:slc .32s steps(2)}
+@keyframes slc{0%{clip-path:inset(0 0 55% 0);transform:translateX(8px)}50%{clip-path:inset(40% 0 0 0);transform:translateX(-10px)}100%{clip-path:inset(0);transform:none}}
+body.gl ul li.hit a{transform:translateX(var(--dx,6px));border-color:var(--acc);color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.fx{display:none}body.gl main,body.gl .log,body.gl .btn{animation:none;text-shadow:none}}
 </style>
 </head>
 <body>
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
-<span class="tag mono">Error 404 · render skipped</span>
+<span class="tag mono" id="tag">Error 404 · render skipped</span>
 <h1><span class="g" data-t="This region was never rendered.">This region was never rendered.</span></h1>
-<p>Nothing exists at this address. Either it never did, or the host decided nobody would look here and saved the compute. You looked. Awkward.</p>
+<p id="msg">Nothing exists at this address. Either it never did, or the host decided nobody would look here and saved the compute. You looked. Awkward.</p>
 <div class="void" aria-hidden="true"></div>
-<div class="log mono" role="note"><b>ERR_UNRENDERED_REGION</b> 0x194
+<div class="log mono" role="note" id="log"><b>ERR_UNRENDERED_REGION</b> 0x194
 <i>observer:</i>   present (that is you)
 <i>region:</i>     this URL
 <i>state:</i>      lazy, never evaluated
@@ -68,5 +80,32 @@ ul a:hover,ul a:focus-visible{border-color:var(--acc)}
 
 <p class="bot mono">Looking for wp-login.php, xmlrpc.php or wlwmanifest.xml? No WordPress was ever simulated in this universe. There is nothing to log in to, so please stop asking.</p>
 </main>
+<script>
+(function(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var tag=document.getElementById('tag'),msg=document.getElementById('msg'),log=document.getElementById('log'),li=document.querySelectorAll('ul li');
+var S=[
+ {t:'Error 404 \u00b7 render skipped',m:msg.textContent,c:'ERR_UNRENDERED_REGION',h:'0x194',r:[['observer','present (that is you)'],['region','this URL'],['state','lazy, never evaluated'],['resolution','walk back to a part of the universe that has been computed']]},
+ {t:'Warning \u00b7 observer detected',m:'Observer detected. Rendering this region would cost more than the host budgeted for it. Request denied.',c:'ERR_OBSERVER_DETECTED',h:'0x0B5',r:[['observer','still here'],['budget','10^120 operations, all spent'],['state','render on demand ... failed'],['resolution','look somewhere already paid for']]},
+ {t:'Error 404 \u00b7 patch failed',m:'The host tried to patch this page in before you noticed. It did not finish in time. You noticed.',c:'WARN_PATCH_FAILED',h:'0xDEAD',r:[['attempt','rebuild this region from cache'],['result','0 bytes'],['cause','nobody ever wrote it'],['resolution','return to a rendered region, the host will pretend this never happened']]},
+ {t:'Notice \u00b7 garbage collected',m:'This page existed for 0.0004 seconds. Then the garbage collector found it.',c:'GC_REGION_RECLAIMED',h:'0x404',r:[['lifetime','0.0004 s'],['references','none until you'],['state','reclaimed'],['resolution','choose a region below, they are still referenced']]}
+];
+var k=0;
+function draw(x){
+ tag.textContent=x.t;msg.textContent=x.m;log.textContent='';
+ var b=document.createElement('b');b.textContent=x.c;log.appendChild(b);log.appendChild(document.createTextNode(' '+x.h));
+ x.r.forEach(function(r){log.appendChild(document.createTextNode('\n'));var i=document.createElement('i');i.textContent=(r[0]+':').padEnd(12,' ');log.appendChild(i);log.appendChild(document.createTextNode(r[1]));});
+}
+function burst(){
+ if(document.hidden){setTimeout(burst,2000);return}
+ for(var j=0;j<li.length;j++){li[j].classList.toggle('hit',Math.random()<.25);li[j].style.setProperty('--dx',(Math.random()*16-8).toFixed(0)+'px')}
+ document.body.classList.add('gl');
+ setTimeout(function(){k=(k+1)%S.length;draw(S[k])},140);
+ setTimeout(function(){document.body.classList.remove('gl')},340);
+ setTimeout(burst,3200+Math.random()*3300);
+}
+setTimeout(burst,1800);
+})();
+</script>
 </body>
 </html>
